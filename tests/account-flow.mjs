@@ -1,0 +1,145 @@
+import assert from "node:assert/strict";
+import { randomBytes, randomUUID } from "node:crypto";
+import { setTimeout as wait } from "node:timers/promises";
+import test from "node:test";
+import { chromium } from "playwright";
+
+const site = process.env.PCAD_TEST_SITE || "http://localhost:3000";
+const inbox = process.env.PCAD_TEST_INBOX || "http://127.0.0.1:54324";
+const api = process.env.SUPABASE_URL || "http://127.0.0.1:54321";
+const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+const password = () => randomBytes(16).toString("hex") + "Aa1!";
+
+function checkLocalSetup() {
+  for (const address of [site, inbox, api]) {
+    assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(new URL(address).hostname),
+      "Run this test against a disposable local stack.");
+  }
+  assert.ok(key, "Set SUPABASE_PUBLISHABLE_KEY to the local publishable or anon key.");
+}
+
+async function readCode(email, route) {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const result = await fetch(inbox + "/api/v1/messages");
+    assert.ok(result.ok, "Mailpit inbox must be available.");
+    const { messages } = await result.json();
+    for (const message of messages.filter(item => item.To.some(to => to.Address === email))) {
+      const detail = await fetch(inbox + "/api/v1/message/" + message.ID);
+      const { HTML } = await detail.json();
+      if (HTML.includes(route)) {
+        const code = HTML.match(/<strong>(\d{6,10})<\/strong>/)?.[1];
+        assert.ok(code, "PCAD email template must include the verification code.");
+        return code;
+      }
+    }
+    await wait(250);
+  }
+  throw new Error("Expected PCAD email did not arrive in the local inbox.");
+}
+
+async function login(page, email, secret) {
+  await page.goto(site + "/sign-in");
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(secret);
+  await page.getByRole("button", { name: "Sign in" }).click();
+}
+
+async function registerProfile(page, email, secret, displayName) {
+  await page.goto(site + "/register");
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(secret);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByRole("link", { name: "Enter verification code" }).click();
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Verification code", { exact: true }).fill(await readCode(email, "/verify"));
+  await page.getByRole("button", { name: "Verify email" }).click();
+  await page.waitForURL("**/profile");
+  await page.getByLabel("Display name").fill(displayName);
+  await page.getByRole("button", { name: "Save profile" }).click();
+  await page.getByText("Profile saved.", { exact: true }).waitFor();
+  await page.reload();
+  assert.equal(await page.getByLabel("Display name").inputValue(), displayName);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
+async function getTestSession(email, secret) {
+  const response = await fetch(api + "/auth/v1/token?grant_type=password", {
+    method: "POST",
+    headers: { apikey: key, "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password: secret }),
+  });
+  assert.equal(response.status, 200);
+  return response.json();
+}
+
+test("two learners register, access their own profiles and recover an account", { timeout: 150000 }, async t => {
+  checkLocalSetup();
+  const browser = await chromium.launch({ executablePath: process.env.PCAD_CHROMIUM || undefined });
+  t.after(() => browser.close());
+  const desktop = await browser.newContext();
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const first = await desktop.newPage();
+  const second = await mobile.newPage();
+  const id = randomUUID();
+  const emailA = "pcad-a-" + id + "@example.net";
+  const emailB = "pcad-b-" + id + "@example.net";
+  const secretA = password();
+  const secretB = password();
+
+  await first.goto(site + "/profile");
+  await first.waitForURL("**/sign-in");
+  await registerProfile(first, emailA, secretA, "Learner A");
+  await registerProfile(second, emailB, secretB, "Learner B");
+  await first.getByLabel("Display name").fill("Updated name");
+  await first.getByRole("button", { name: "Save profile" }).click();
+  await first.getByText("Profile saved.", { exact: true }).waitFor();
+
+  const owner = await getTestSession(emailA, secretA);
+  const other = await getTestSession(emailB, secretB);
+  for (const method of ["GET", "PATCH"]) {
+    const response = await fetch(api + "/rest/v1/profiles?id=eq." + owner.user.id, {
+      method,
+      headers: { apikey: key, authorization: "Bearer " + other.access_token,
+        "Content-Type": "application/json", Prefer: "return=representation" },
+      body: method === "PATCH" ? JSON.stringify({ display_name: "Unauthorized change" }) : undefined,
+    });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), []);
+  }
+  await first.getByRole("button", { name: "Sign out" }).click();
+  await first.waitForURL("**/sign-in");
+  await first.goto(site + "/profile");
+  await first.waitForURL("**/sign-in");
+  await login(first, emailA, secretA);
+  await first.waitForURL("**/profile");
+  assert.equal(await first.getByLabel("Display name").inputValue(), "Updated name");
+
+  await first.getByRole("button", { name: "Sign out" }).click();
+  await first.waitForURL("**/sign-in");
+  await first.getByRole("link", { name: "Forgot password?" }).click();
+  await first.getByLabel("Email address").fill(emailA);
+  await first.getByRole("button", { name: "Send recovery code" }).click();
+  await first.getByRole("link", { name: "Enter recovery code" }).click();
+  const code = await readCode(emailA, "/reset-password");
+  const newPassword = password();
+  await first.getByLabel("Email address").fill(emailA);
+  const codeField = first.getByLabel("Recovery code", { exact: true });
+  await codeField.fill(code === "000000" ? "111111" : "000000");
+  await first.getByLabel("New password").fill(newPassword);
+  await first.getByRole("button", { name: "Save new password" }).click();
+  await first.getByRole("alert").filter({ hasText: "invalid or expired" }).waitFor();
+  await codeField.fill(code);
+  await first.getByRole("button", { name: "Save new password" }).click();
+  await first.waitForURL("**/sign-in?reset=done");
+  await login(first, emailA, secretA);
+  await first.getByRole("alert").filter({ hasText: "Check your email address and password" }).waitFor();
+  await login(first, emailA, newPassword);
+  await first.waitForURL("**/profile");
+
+  await first.goto(site + "/reset-password");
+  await first.getByLabel("Email address").fill(emailA);
+  await codeField.fill(code);
+  await first.getByLabel("New password").fill(password());
+  await first.getByRole("button", { name: "Save new password" }).click();
+  await first.getByRole("alert").filter({ hasText: "invalid or expired" }).waitFor();
+});

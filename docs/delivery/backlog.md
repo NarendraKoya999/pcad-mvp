@@ -1,6 +1,6 @@
 # Milestone backlog
 
-**Current work: M1 foundation.** The profile migration and ownership regression check are in the repository. Next implement sign-in, recovery and session handling in the Next.js application.
+**Current work: M1 foundation.** The account flow and private profile are implemented. Record the hosted staging email and session checks before pilot use. The next product slice is first-goal onboarding in M2.
 
 | Milestone | Work to track in GitHub | Ready to close when |
 |---|---|---|

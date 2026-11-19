@@ -1,0 +1,20 @@
+project_id = "pcad-mvp"
+
+[auth]
+site_url = "http://localhost:3000"
+minimum_password_length = 8
+
+[auth.email]
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "Verify your PCAD email"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your PCAD password"
+content_path = "./supabase/templates/recovery.html"
+
+# Local Mailpit must accommodate signup for both test accounts and a recovery email.
+[auth.rate_limit]
+email_sent = 30

@@ -1,6 +1,6 @@
 # Milestone acceptance checks
 
-The M0 documentation check is complete. M1 has a database-level result below. End-to-end application checks are pending. Record the commit, environment, expected and observed result, and any defect when a check runs. Use synthetic learner accounts for test evidence.
+The M0 documentation check is complete. M1 has local database and end-to-end results below. Hosted verification is pending. Record the commit, environment, expected and observed result, and any defect when a check runs. Use synthetic learner accounts for test evidence.
 
 | Milestone | Procedure | Expected evidence |
 |---|---|---|
@@ -18,7 +18,7 @@ The [technical plan](../engineering/technical-plan.md) adds edge cases and measu
 
 The [migration](../../supabase/migrations/20261119000100_create_profiles.sql) creates one profile per Supabase Auth identity. The learner supplies a display name during onboarding and can edit their name and timezone. Creating profiles at onboarding allows signup to finish even when a display name has yet to be entered. The server obtains the current profile through the authenticated session.
 
-On 19 November 2026 the migration and [ownership check](../../supabase/tests/profile_ownership.sql) passed in PGlite 0.5.17 using synthetic Auth identities, Supabase-style roles and a stand-in for the session identity function. The check exercises own-profile creation and editing, cross-account reads and edits, ownership spoofing, invalid timezone rejection, signed-out reads and cleanup when an identity is deleted. Supabase Auth, email delivery and the browser session flow still require integration tests.
+On 19 November 2026 the migration and [ownership check](../../supabase/tests/profile_ownership.sql) passed in PGlite 0.5.17 using synthetic Auth identities, Supabase-style roles and a stand-in for the session identity function. The check exercises own-profile creation and editing, cross-account reads and edits, ownership spoofing, invalid timezone rejection, signed-out reads and cleanup when an identity is deleted. The subsequent local account integration checks are recorded below.
 
 To repeat against a fresh disposable Supabase database, run from the repository root using its administrator connection. The first command installs the schema. The second command rolls back its synthetic records.
 
@@ -28,3 +28,18 @@ psql "$PCAD_TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/profile_owne
 ```
 
 Both commands should exit successfully. For the M1 application check, sign in as each learner through the normal Supabase Auth flow and repeat the ownership checks using the issued sessions. Record that result separately.
+
+
+## M1 account flow · 19 November 2026
+
+A production Next.js build and TypeScript check passed. Local integration used Supabase Auth 2.198.0, PostgreSQL 18.7, PostgREST 16.6 and a Mailpit inbox. The profile migration and its transactional SQL ownership check passed on that database.
+
+| Scenario exercised | Observed result |
+|---|---|
+| Signed-out learner opens the profile directly | The app redirects to sign-in. |
+| Two synthetic learners register from separate Chromium contexts | Both receive confirmation mail and can verify a code. The forms and profile fit the tested desktop and 390-pixel mobile viewports. |
+| Create, edit and reopen a profile | The saved name persists. A second learner using their own issued token receives zero rows when reading or updating the first learner’s profile. |
+| Sign out, revisit the protected page and sign back in | The signed-out request redirects. Signing back in restores the learner’s profile. |
+| Recover a password through the local inbox | An incorrect code displays a retry message. A valid code changes the password. The old password and a reused recovery code fail. The new password succeeds. |
+
+The account journey also passed via server-rendered HTML form submissions. Hosted email delivery, expiry and refresh under the staging project's session settings, and Vercel deployment remain pending. [Setup and repeatable test instructions](../engineering/account-setup.md)

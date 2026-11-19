@@ -1,6 +1,6 @@
 # PCAD MVP · Technical architecture and delivery plan
 
-**Design proposal for review** · Based on *Personal Career Activity Dashboard*, PRD v1.0.1. The first pilot serves self-directed technology learners in India on mobile and desktop. This document defines the design and future tests. M1 profile storage is in progress.
+**Design proposal for review** · Based on *Personal Career Activity Dashboard*, PRD v1.0.1. The first pilot serves self-directed technology learners in India on mobile and desktop. This document defines the design and future tests. The M1 account flow and profile storage are implemented.
 
 ## 1. Release decision
 
@@ -106,4 +106,4 @@ These recommendations fill gaps between functional requirements and the illustra
 | M3 | Use one editable submitted reflection per activity. Require Q1–Q4 on submission, leave Q5 and follow-ups optional. Use an optional self-rated confidence scale of 1–5 with labelled endpoints. | Defines completion consistently and sets a scale the PRD leaves open. |
 | M4 | Confirm week start, activity-type mapping, fixed historical summary, and one current next action per learner. | The same learner records will produce reproducible dashboard, review and later insight counts. |
 
-**Current implementation milestone.** Build M1 identity, profile access and application navigation. Verify the sign-in and recovery journey with two synthetic accounts. Review the pilot privacy route before external invitations.
+**Current implementation milestone.** The M1 account flow is available for local verification. Repeat the [account checks](account-setup.md) in hosted staging. Review the pilot privacy route before external invitations.
