@@ -2,8 +2,10 @@
 
 # Personal Career Activity Dashboard (PCAD)
 
-**Version:** 1.0 — MVP  
-**Status:** Ready for Technical Planning  
+**Version:** 1.0.1 — MVP
+
+**Status:** Foundation in progress
+
 **Product Type:** Personal Learning, Career Development & Activity Reflection Platform  
 **Initial Target Market:** India  
 **Long-Term Market:** Global  
@@ -70,7 +72,7 @@ Time spent learning and the number of completed tutorials do not necessarily dem
 
 ### 2.3 Important Assumption
 
-These problems are hypotheses to be validated through customer interviews and MVP testing.
+These problems remain hypotheses during development. On 19 November 2026 the product owner chose to build the first usable MVP before seeking participant feedback. See the [Milestone 0 decision](discovery.md).
 
 The product must not assume that behavioural factors are the primary cause of an individual's skill gaps.
 
@@ -1183,12 +1185,11 @@ Do not claim that the product improves employability or learning outcomes until 
 
 ## 15. Development Milestones
 
-### Milestone 0 — Validation Preparation
+### Milestone 0 — MVP build preparation
 
-- Confirm target users
-- Finalize problem hypotheses
-- Conduct customer interviews
-- Define MVP acceptance criteria
+- Document the initial target learner and untested problem hypotheses.
+- Trace the SQL learning journey to F01–F09 and the acceptance criteria in §19.
+- Record the decision to build first. Consider participant research after the first usable MVP.
 
 ### Milestone 1 — Project Foundation
 
@@ -1362,4 +1363,4 @@ The product's core philosophy is:
 
 The MVP should demonstrate this loop with minimal complexity before expanding into advanced behavioural analytics, AI assistance, or additional personal development modules.
 
-**End of PRD — Version 1.0**
+**End of PRD — Version 1.0.1**

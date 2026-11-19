@@ -1,10 +1,10 @@
 # Milestone backlog
 
-**Current work: M0 discovery.** Start with a learner’s most recent week. Record which resources they used, what they practiced and how they chose their next action. Add a de-identified synthesis to the [discovery brief](../product/discovery.md) for the product owner to review.
+**Current work: M1 foundation.** The profile migration and ownership regression check are in the repository. Next implement sign-in, recovery and session handling in the Next.js application.
 
 | Milestone | Work to track in GitHub | Ready to close when |
 |---|---|---|
-| M0 · Validation | Interview target learners, review hypotheses, agree pilot measures and record open decisions. | The owner records the evidence and a decision on M1. |
+| M0 · Build preparation · complete | Record the target learner, assumptions and first SQL journey. | The [M0 decision](../product/discovery.md) maps F01–F09 to observable outcomes and records approval to build. |
 | M1 · Foundation | Set up the application, environments, migrations, authentication and responsive navigation. | A returning learner can recover access to their own profile. Two test accounts demonstrate isolation. |
 | M2 · Learning workflow | Finish onboarding with a first goal. Add goals, resources, activities and filtered history. | A learner can log a session with only required fields and find it under the correct goal. |
 | M3 · Reflection and evidence | Add the questionnaire, deterministic branches, editable history and goal-linked outputs. | The learner can revisit their own words and distinguish a completed exercise from a saved tutorial. |

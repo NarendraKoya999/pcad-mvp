@@ -1,6 +1,10 @@
-# Open product decisions
+# Product decisions
 
-The product owner records the choice, date and evidence here. Update the PRD when a choice changes a requirement. Each row is open on the initial documentation commit.
+The product owner records the choice, date and evidence here. Update the PRD when a choice changes a requirement. The following questions remain open.
+
+**PD-08 · Decided 19 November 2026.** Build the first usable P0 MVP before interviews. The owner will revisit external validation after the core journey works. The [M0 decision](discovery.md) records the assumptions and scope.
+
+## Open decisions
 
 | ID / needed by | Question | Proposed default | What would change |
 |---|---|---|---|

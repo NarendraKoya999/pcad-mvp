@@ -1,6 +1,6 @@
 # PCAD MVP · Technical architecture and delivery plan
 
-**Design proposal for review** · Based on *Personal Career Activity Dashboard*, PRD v1.0, “Ready for Technical Planning.” The first pilot serves self-directed technology learners in India on mobile and desktop. This document defines the design and future tests. Implementation has yet to begin.
+**Design proposal for review** · Based on *Personal Career Activity Dashboard*, PRD v1.0.1. The first pilot serves self-directed technology learners in India on mobile and desktop. This document defines the design and future tests. M1 profile storage is in progress.
 
 ## 1. Release decision
 
@@ -84,7 +84,7 @@ Each row depends on the preceding release gate. Deliver the smallest end-to-end 
 
 | Milestone and scope | How to test | Acceptance and handoff |
 |---|---|---|
-| **M0 · Validate the problem and decisions** (§§2, 14–15). Interview target learners about a recent learning week. Walk through the SQL journey on paper, including one skipped optional field. | Observe how participants connect resources, practice and evidence today. Rehearse interview prompts and agree a measurable pilot scorecard, consent and privacy process. | Product owner records hypotheses, participants, unresolved decisions, success signals and permission to start M1. No commitment to expansion based on interviews alone. |
+| **M0 · Prepare to build** (§§2, 14–15). Record the target learner, hypotheses and approval to build before interviews. | Trace the SQL journey to F01–F09 and §19. | Complete. See the [M0 decision](../product/discovery.md). |
 | **M1 · Foundation and identity** (F01, F02 foundation). Set up repository, migrations, environment isolation, responsive navigation, email/password, verification, recovery, session handling and profile access. | Use two new test accounts and a signed-out browser. Verify registration, recovery links, logout, session expiry, protected deep links and isolation through direct database access using each user’s credentials. Rebuild a fresh environment. | Users can securely return to their own profile. Invalid or expired recovery links have a usable recovery path. Environments rebuild and navigation works by keyboard. First-goal onboarding finishes in M2. |
 | **M2 · First goal and activity history** (F02–F05). Add goal lifecycle, standalone resources, reusable resource links, activity logging and goal-filtered chronological history. | Time onboarding and a basic log with target users. Skip optional dates, duration and URL. Edit and archive a goal. Remove a linked resource, retry a double submit, and attempt a cross-owner association. | First goal and target outcome appear after roughly two minutes of onboarding. A basic log takes roughly 30–60 seconds. Resource removal preserves sessions, invalid dates give actionable errors and a retried submit yields one record. |
 | **M3 · Reflection and evidence** (F06–F07). Add versioned neutral questions, reflection history and goal-linked evidence. | Exercise every branch, two simultaneous follow-ups and edits that deactivate a branch. Create, edit and remove evidence with and without links. Try mismatched goal/activity pairs. | Learners can revisit their own words. Branches reflect current answers, evidence remains visible under the correct goal and self-confidence is labelled self-reported. Deletion behaves as described to the learner. |
@@ -100,10 +100,10 @@ These recommendations fill gaps between functional requirements and the illustra
 
 | Decide by | Decision and recommended default | Consequence |
 |---|---|---|
-| M0, before recruitment | Name the privacy-request owner and approve retention, backup handling and first-pilot versus broader-pilot release boundaries. | Determines whether manual handling is viable or F12 must move earlier. |
+| Before any external pilot recruitment | Name the privacy-request owner and approve retention, backup handling and first-pilot versus broader-pilot release boundaries. | Determines whether manual handling is viable or F12 must move earlier. |
 | M2 | During onboarding ask for a goal title and a concrete target outcome, prefill start date to local today, allow free-text skill and skip target date. Support saving a resource directly to a goal. | Meets F03 required fields while preserving a meaningful F02 two-minute test. A learner can find an unused tutorial under its goal. |
 | M2 | Archive goals with history. Confirm deletion of empty goals only. On activity deletion, remove its reflection with confirmation and retain its practical outputs. | Preserves evidence and gives deletion a predictable effect. |
 | M3 | Use one editable submitted reflection per activity. Require Q1–Q4 on submission, leave Q5 and follow-ups optional. Use an optional self-rated confidence scale of 1–5 with labelled endpoints. | Defines completion consistently and sets a scale the PRD leaves open. |
 | M4 | Confirm week start, activity-type mapping, fixed historical summary, and one current next action per learner. | The same learner records will produce reproducible dashboard, review and later insight counts. |
 
-**Next authorized planning step:** review the M0 hypotheses and the pilot privacy route with the product owner. Start implementation only after a specific development request.
+**Current implementation milestone.** Build M1 identity, profile access and application navigation. Verify the sign-in and recovery journey with two synthetic accounts. Review the pilot privacy route before external invitations.

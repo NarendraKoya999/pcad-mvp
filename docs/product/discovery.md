@@ -1,15 +1,20 @@
-# Discovery brief · M0
+# Milestone 0 decision · Build the MVP first
 
-**Decision to inform:** Is connecting learning sessions to practical work and a weekly next action valuable enough for self-directed technology learners in India to keep doing it? PRD §§2–5 describe hypotheses and a persona. No participant evidence has been recorded in this repository.
+**Closed 19 November 2026.** The product owner chose to build the first usable MVP before interviewing learners. The starting audience is self-directed technology learners in India, initially students, recent graduates and entry-level job seekers. No participants were recruited or interviewed. The problem hypotheses remain untested.
 
-| Hypothesis | Ask for a recent example | Evidence that would change the plan |
+## First end-to-end acceptance scenario
+
+| Step in the SQL learner’s week | PRD | Observable result for a future test |
 |---|---|---|
-| Learners lose useful resources across tools. | “Show me how you found an earlier resource the last time you needed it.” | Learners routinely retrieve sources easily. Deprioritize resource organization as a reason to adopt. |
-| Learners struggle to connect consumption to practice. | “What happened after the last tutorial? Is there something you made, wrote or tried?” | Learners already connect sessions to outputs reliably. Examine whether a separate log adds work. |
-| A weekly review can help choose the next action. | “How did you choose what to work on this week? What did you look back at?” | Next actions are already clear, or reviewing records changes no decisions. Revisit the review design. |
+| Register, sign in and create a SQL portfolio goal | F01–F03 | The learner sees their own goal and target outcome when they return. A second account cannot read it. |
+| Save a tutorial and record watching it for 30 minutes | F04–F05 | One saved resource and one session. The resource alone adds no learning time. |
+| Write a reflection and record a practical query exercise | F06–F07 | The learner can revisit their words and see one output under the goal. Explicit answers determine follow-up prompts. |
+| Review the week and choose to practice JOINs next | F08–F09 | Dashboard and review agree on the underlying records. The learner can reopen the saved review and next action. |
 
-Recruit from the PRD’s initial segment. Invite learners with differing routines. Ask for permission to take notes and allow participants to describe private examples without sharing a screen. Start with their last actual learning week. Ask about workarounds, effort and consequences before showing PCAD. Then walk through the SQL journey and observe which fields or distinctions need explaining.
+**M0 checks completed.** The scenario covers all nine P0 features. PRD §19 defines the twelve criteria for a pilot-ready build. The delivery plan assigns verification to M1–M5. F10–F12 remain P1, with privacy and record ownership required from the first private record. F13 remains post-validation.
 
-For each session, record a participant alias, date, concrete observation, participant interpretation, competing explanation and implication. Keep contact details and raw interview material in the agreed restricted research location. Bring a de-identified synthesis to this repository. Separate observed behavior from a statement of intent. Record contradictory cases and the number interviewed before making a prioritization decision.
+## Questions for a working MVP
 
-**M0 exit:** the product owner reviews the evidence for each hypothesis, records scope changes, resolves the pilot privacy route and decides whether to begin M1. [Product decisions](decisions.md) · [PRD](PRD.md)
+Can learners find an earlier resource under the right goal? Can they distinguish a watched tutorial from an exercise they completed? Does the weekly review help them choose the next action? Internal walkthroughs can verify the workflow. Evidence of usefulness and repeated use will require actual learner use. The owner can revisit pilot recruitment and interviews once the MVP works.
+
+[PRD](PRD.md) · [Acceptance checks](../delivery/acceptance.md) · [Open product decisions](decisions.md)

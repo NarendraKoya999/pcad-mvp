@@ -1,6 +1,6 @@
 # First pilot measurement plan
 
-PRD §14 proposes 5–8 self-directed technology learners in India and 14 days of actual use. Conduct a baseline interview about a recent learning week, observe the first goal and activity entry, and return to that same example at the exit interview. Recruitment and results are pending.
+For an external pilot after the first usable MVP, PRD §14 proposes 5–8 self-directed technology learners in India and 14 days of actual use. If the owner chooses this pilot format, conduct a baseline interview about a recent learning week, observe the first goal and activity entry, and return to that same example at the exit interview. Recruitment and results are pending.
 
 | Measure | What to record |
 |---|---|

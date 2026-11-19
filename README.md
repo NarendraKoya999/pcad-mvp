@@ -2,12 +2,12 @@
 
 PCAD helps a self-directed learner answer a practical question at the end of the week: “What did I try, what did I produce, and what will I do next?” The first pilot follows a learner working toward a SQL portfolio project. A saved tutorial, a recorded learning session and a completed query exercise each count as a different kind of record.
 
-**Project stage:** M0, validation preparation. PRD v1.0 defines the product baseline. Discovery, implementation, pilot results and production sign-off are pending.
+**Project stage:** M0 is complete. M1 foundation work has started with the private learner profile migration. PRD v1.0.1 records the owner’s decision to build before interviews.
 
 | When you need to… | Open |
 |---|---|
 | Understand the user, scope and F01–F13 | [Product requirements](docs/product/PRD.md) |
-| Conduct a discovery interview and interpret evidence | [Discovery brief](docs/product/discovery.md) |
+| Review the M0 decision and the first end-to-end scenario | [M0 build brief](docs/product/discovery.md) |
 | Resolve a product decision that changes the experience | [Product decisions](docs/product/decisions.md) |
 | Review module boundaries, ownership, database design and milestones | [Technical plan](docs/engineering/technical-plan.md) |
 | Understand a consequential architecture choice | [Architecture decisions](docs/engineering/adr/README.md) |
