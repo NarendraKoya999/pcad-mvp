@@ -6,9 +6,31 @@ type Profile = {
   updated_at: string;
 };
 
+type Goal = {
+  id: string;
+  user_id: string;
+  title: string;
+  skill_category: string;
+  target_outcome: string;
+  description: string | null;
+  start_date: string;
+  target_date: string | null;
+  status: "active" | "paused" | "completed" | "archived";
+  is_first_goal: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
+      goals: {
+        Row: Goal;
+        Insert: Pick<Goal, "title" | "skill_category" | "target_outcome" | "start_date"> &
+          Partial<Pick<Goal, "target_date" | "is_first_goal">>;
+        Update: never;
+        Relationships: [];
+      };
       profiles: {
         Row: Profile;
         Insert: Pick<Profile, "display_name"> & Partial<Pick<Profile, "timezone">>;
@@ -17,6 +39,19 @@ export type Database = {
       };
     };
     Views: Record<never, never>;
-    Functions: Record<never, never>;
+    Functions: {
+      create_first_goal: {
+        Args: {
+          p_display_name: string;
+          p_timezone: string;
+          p_title: string;
+          p_skill_category: string;
+          p_target_outcome: string;
+          p_start_date: string;
+          p_target_date?: string;
+        };
+        Returns: undefined;
+      };
+    };
   };
 };
