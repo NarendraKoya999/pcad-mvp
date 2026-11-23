@@ -46,3 +46,10 @@ button:disabled { cursor:wait; opacity:.7; }
  .journal-copy { display:none; }
  .form-panel { max-width:none; }
 }
+.workspace-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; }
+.goal-card { background:#edf1e8; border:1px solid var(--line); border-radius:.45rem; margin-top:2rem; padding:1.5rem; overflow-wrap:anywhere; }
+.goal-skill { color:var(--mute); }
+.goal-card h2 { font:2.2rem/1.15 "Instrument Serif",Georgia,serif; margin:.6rem 0; }
+.goal-card dl { display:grid; grid-template-columns:auto 1fr; gap:.35rem 1rem; margin-top:1.25rem; }
+.goal-card dt { font-weight:600; }
+.profile-panel > .text-link + form { margin-top:1.5rem; }

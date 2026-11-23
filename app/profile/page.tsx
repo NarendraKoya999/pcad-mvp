@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { sessionClient } from "@/lib/supabase/server";
 import { ProfileForm, SignOut } from "@/components/profile-form";
@@ -15,6 +16,7 @@ export default async function ProfilePage() {
   return <section className="profile-panel">
     <div className="profile-heading"><h1>Your profile.</h1><SignOut /></div>
     <p className="intro">Signed in as {user.email}</p>
+    <Link href="/dashboard" className="text-link">Learning dashboard</Link>
     <ProfileForm profile={profile} />
   </section>;
 }

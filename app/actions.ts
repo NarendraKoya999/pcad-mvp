@@ -21,7 +21,7 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   const { error } = await db.auth.signInWithPassword(input.data);
   if (error?.code === "email_not_confirmed") return { error: "Confirm your email before signing in.", next: verifyNext };
   if (error) return failure(error, "Check your email address and password and try again.");
-  redirect("/profile");
+  redirect("/dashboard");
 }
 
 export async function register(_: FormState, form: FormData): Promise<FormState> {
@@ -30,7 +30,7 @@ export async function register(_: FormState, form: FormData): Promise<FormState>
   const db = await sessionClient("write");
   const { data, error } = await db.auth.signUp(input.data);
   if (error && error.code !== "user_already_exists") return failure(error, "Registration could not be completed. Check your details and try again.");
-  if (data.session) redirect("/profile");
+  if (data.session) redirect("/dashboard");
   return { message: "Check your inbox for a verification code. If you already have an account, you can sign in.", next: verifyNext };
 }
 
@@ -49,7 +49,7 @@ export async function verify(_: FormState, form: FormData): Promise<FormState> {
   const db = await sessionClient("write");
   const { error } = await db.auth.verifyOtp({ email: input.data.email, token: input.data.code, type: "signup" });
   if (error) return failure(error, "That code is invalid or expired. Request a new verification code.");
-  redirect("/profile");
+  redirect("/dashboard");
 }
 
 export async function forgot(_: FormState, form: FormData): Promise<FormState> {

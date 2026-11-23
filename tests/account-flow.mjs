@@ -53,7 +53,16 @@ async function registerProfile(page, email, secret, displayName) {
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Verification code", { exact: true }).fill(await readCode(email, "/verify"));
   await page.getByRole("button", { name: "Verify email" }).click();
-  await page.waitForURL("**/profile");
+  await page.waitForURL("**/dashboard");
+  await page.getByLabel("Display name").fill(displayName);
+  await page.getByLabel("Learning goal", { exact: true }).fill("Learn SQL");
+  await page.getByLabel("Skill", { exact: true }).fill("SQL");
+  await page.getByLabel("What do you want to be able to do?").fill("Join two tables");
+  await page.getByRole("button", { name: "Save first goal" }).click();
+  await page.getByRole("heading", { name: "Learn SQL" }).waitFor();
+  await page.reload();
+  await page.getByText("Join two tables", { exact: true }).waitFor();
+  await page.getByRole("link", { name: "Your profile" }).click();
   await page.getByLabel("Display name").fill(displayName);
   await page.getByRole("button", { name: "Save profile" }).click();
   await page.getByText("Profile saved.", { exact: true }).waitFor();
@@ -111,7 +120,9 @@ test("two learners register, access their own profiles and recover an account", 
   await first.goto(site + "/profile");
   await first.waitForURL("**/sign-in");
   await login(first, emailA, secretA);
-  await first.waitForURL("**/profile");
+  await first.waitForURL("**/dashboard");
+  await first.getByRole("heading", { name: "Learn SQL" }).waitFor();
+  await first.getByRole("link", { name: "Your profile" }).click();
   assert.equal(await first.getByLabel("Display name").inputValue(), "Updated name");
 
   await first.getByRole("button", { name: "Sign out" }).click();
@@ -134,7 +145,9 @@ test("two learners register, access their own profiles and recover an account", 
   await login(first, emailA, secretA);
   await first.getByRole("alert").filter({ hasText: "Check your email address and password" }).waitFor();
   await login(first, emailA, newPassword);
-  await first.waitForURL("**/profile");
+  await first.waitForURL("**/dashboard");
+  await first.getByRole("heading", { name: "Learn SQL" }).waitFor();
+  await first.getByRole("link", { name: "Your profile" }).click();
 
   await first.goto(site + "/reset-password");
   await first.getByLabel("Email address").fill(emailA);

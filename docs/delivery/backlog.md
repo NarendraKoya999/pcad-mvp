@@ -1,6 +1,6 @@
 # Milestone backlog
 
-**Current work: M1 foundation.** The account flow and private profile are implemented. Record the hosted staging email and session checks before pilot use. The next product slice is first-goal onboarding in M2.
+**Current work: M2 learning workflow.** First-goal onboarding opens after sign-in and saves the learner’s profile and first goal together. The next slice is managing existing goals. Resolve PD-03 before implementing removal of goals with history. Hosted password recovery and session expiry/refresh checks are still pending for M1.
 
 | Milestone | Work to track in GitHub | Ready to close when |
 |---|---|---|

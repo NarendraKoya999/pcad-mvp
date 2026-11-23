@@ -43,3 +43,12 @@ A production Next.js build and TypeScript check passed. Local integration used S
 | Recover a password through the local inbox | An incorrect code displays a retry message. A valid code changes the password. The old password and a reused recovery code fail. The new password succeeds. |
 
 The account journey also passed via server-rendered HTML form submissions. Hosted email delivery, expiry and refresh under the staging project's session settings, and Vercel deployment remain pending. [Setup and repeatable test instructions](../engineering/account-setup.md)
+
+## M2 · First-goal onboarding (F02 and the creation part of F03)
+
+Apply `supabase/migrations/20261123000100_first_goal.sql` after the profile migration and before deploying this application version. Existing learners keep their profile and start onboarding at their next sign-in. The first form defaults the start date to today in the selected timezone. The target date is optional.
+
+1. On a disposable Supabase stack, run both migrations and then `psql "$PCAD_TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/first_goal.sql`. The transaction checks profile and goal creation, repeat submissions, validation rollback, account isolation and anonymous access.
+2. Follow the [account setup](../engineering/account-setup.md) to typecheck, build, run the local production server and execute `npm run test:account`. Both learners should see their own dashboard after verification. Saving without a target date, refreshing and signing back in should show the saved goal and target outcome.
+3. With a learner who already has a profile, confirm the form shows their saved name and timezone. Set a target date before the start date, correct it and save. Open the profile to confirm the name and timezone. Reopen the dashboard in a second tab and check that the same first goal appears.
+4. For the timed usability check, ask a first-time learner to create a goal without coaching. The PRD target is approximately two minutes. Record the observed time during pilot testing.
