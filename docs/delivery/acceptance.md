@@ -52,3 +52,13 @@ Apply `supabase/migrations/20261123000100_first_goal.sql` after the profile migr
 2. Follow the [account setup](../engineering/account-setup.md) to typecheck, build, run the local production server and execute `npm run test:account`. Both learners should see their own dashboard after verification. Saving without a target date, refreshing and signing back in should show the saved goal and target outcome.
 3. With a learner who already has a profile, confirm the form shows their saved name and timezone. Set a target date before the start date, correct it and save. Open the profile to confirm the name and timezone. Reopen the dashboard in a second tab and check that the same first goal appears.
 4. For the timed usability check, ask a first-time learner to create a goal without coaching. The PRD target is approximately two minutes. Record the observed time during pilot testing.
+
+## M2 · Manage learning goals (F03)
+
+Apply `supabase/migrations/20261124000100_manage_goals.sql` after the first-goal migration and before this app release. It preserves existing goal IDs and adds owner-only updates, duplicate-create protection and a last-updated check for edits.
+
+- In a disposable Supabase database with the migrations applied, run `psql "$PCAD_TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/manage_goals.sql`. It should complete and roll back all test records.
+- Sign in with an existing first goal, open **Add a goal** and save with the optional fields empty. Both goals should appear. Reopen the second goal, add a description and target date, then refresh to verify persistence. A target date before the start date should block saving.
+- Pause a goal, mark it completed with **Confirm completion**, archive it, and return it to active. The dashboard should show each saved status. The goal and its ID persist through each transition.
+- Open the same goal in two tabs. Save changes in one, then submit the older form. The older tab should offer **Reload latest version** and the first save should persist. With a second learner, verify that the first learner’s goal and edit page are inaccessible.
+- Run the existing local account browser regression using the [account setup guide](../engineering/account-setup.md). Test at mobile width and navigate using a keyboard.

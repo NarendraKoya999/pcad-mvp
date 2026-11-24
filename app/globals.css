@@ -53,3 +53,7 @@ button:disabled { cursor:wait; opacity:.7; }
 .goal-card dl { display:grid; grid-template-columns:auto 1fr; gap:.35rem 1rem; margin-top:1.25rem; }
 .goal-card dt { font-weight:600; }
 .profile-panel > .text-link + form { margin-top:1.5rem; }
+
+.goal-action { display:inline-block; margin-top:1rem; }
+.goal-description { margin-top:.75rem; color:var(--mute); }
+.goal-card + .workspace-nav, .profile-panel > h1 + form { margin-top:1.5rem; }

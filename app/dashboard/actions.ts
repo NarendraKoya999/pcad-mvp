@@ -2,19 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { z } from "zod";
+import { goalFields, validGoalDates, dateError } from "@/lib/goal-fields";
 import { invalid, profileFields, type FormState } from "@/lib/forms";
 import { sessionClient } from "@/lib/supabase/server";
 
-const onboarding = profileFields.extend({
-  title: z.string().trim().min(1, "Enter a goal title.").max(160),
-  skill_category: z.string().trim().min(1, "Enter the skill you want to practice.").max(100),
-  target_outcome: z.string().trim().min(1, "Describe what you want to be able to do.").max(500),
-  start_date: z.iso.date("Choose a valid start date."),
-  target_date: z.union([z.literal(""), z.iso.date("Choose a valid target date.")]),
-}).refine(v => !v.target_date || v.target_date >= v.start_date, {
-  path: ["target_date"], message: "Choose a target date on or after the start date.",
-});
+const onboarding = profileFields.extend(goalFields.shape).refine(validGoalDates, dateError);
 
 export async function createFirstGoal(_: FormState, form: FormData): Promise<FormState> {
   const result = onboarding.safeParse(Object.fromEntries(form));
