@@ -1,3 +1,5 @@
+import type { ActivityType } from "@/lib/activity";
+
 type Profile = {
   id: string;
   display_name: string;
@@ -22,9 +24,32 @@ export type Goal = {
   updated_at: string;
 };
 
+export type Activity = {
+  id: string;
+  user_id: string;
+  goal_id: string;
+  creation_token: string;
+  title: string;
+  activity_type: ActivityType;
+  activity_date: string;
+  duration_minutes: number | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+type ActivityFields = Pick<Activity, "title" | "activity_type" | "activity_date"> &
+  Partial<Pick<Activity, "duration_minutes" | "notes">>;
+
 export type Database = {
   public: {
     Tables: {
+      activities: {
+        Row: Activity;
+        Insert: ActivityFields & Pick<Activity, "goal_id" | "creation_token">;
+        Update: Partial<ActivityFields>;
+        Relationships: [];
+      };
       goals: {
         Row: Goal;
         Insert: Pick<Goal, "title" | "skill_category" | "target_outcome" | "start_date"> &

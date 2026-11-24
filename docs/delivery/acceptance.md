@@ -62,3 +62,14 @@ Apply `supabase/migrations/20261124000100_manage_goals.sql` after the first-goal
 - Pause a goal, mark it completed with **Confirm completion**, archive it, and return it to active. The dashboard should show each saved status. The goal and its ID persist through each transition.
 - Open the same goal in two tabs. Save changes in one, then submit the older form. The older tab should offer **Reload latest version** and the first save should persist. With a second learner, verify that the first learner’s goal and edit page are inaccessible.
 - Run the existing local account browser regression using the [account setup guide](../engineering/account-setup.md). Test at mobile width and navigate using a keyboard.
+
+## M2 goal activity logging (F04)
+
+On a disposable migrated database, run `supabase/tests/goal_activities.sql`. Run
+`npm run test:account` with the [local account test setup](../engineering/account-setup.md).
+
+1. Open **Activity history** on one of two goals. Log a reading session using a title, type and date. The empty duration and notes stay empty. Open the other goal and verify its history is separate.
+2. Log a newer practice session. Check that it appears first after reloading and that the dashboard labels both sessions by type and the proposed PD-05 category. Revising and Other retain their own labels.
+3. Edit the duration and notes. Open two copies of the form, save one, and confirm that an older edit or deletion prompts you to reopen history.
+4. Expand **Delete activity**. Confirm deletion and verify the other entry remains. As a different learner, verify that the first learner’s history and entries are inaccessible.
+5. Time a basic entry with a learner during the pilot. The PRD target is 30–60 seconds. Resource selection follows in F05.
