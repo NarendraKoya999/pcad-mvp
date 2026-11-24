@@ -1,5 +1,18 @@
 import type { ActivityType } from "@/lib/activity";
 
+import type { Choice, ResourceType } from "@/lib/resource";
+
+export type Resource = {
+  id: string;
+  user_id: string;
+  title: string;
+  resource_type: ResourceType;
+  url: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 type Profile = {
   id: string;
   display_name: string;
@@ -31,6 +44,7 @@ export type Activity = {
   creation_token: string;
   title: string;
   activity_type: ActivityType;
+  resource_id: string | null;
   activity_date: string;
   duration_minutes: number | null;
   notes: string | null;
@@ -39,11 +53,23 @@ export type Activity = {
 };
 
 type ActivityFields = Pick<Activity, "title" | "activity_type" | "activity_date"> &
-  Partial<Pick<Activity, "duration_minutes" | "notes">>;
+  Partial<Pick<Activity, "duration_minutes" | "notes" | "resource_id">>;
 
 export type Database = {
   public: {
     Tables: {
+      resources: {
+        Row: Resource;
+        Insert: Pick<Resource, "title" | "resource_type"> & Partial<Pick<Resource, "id" | "url" | "notes">>;
+        Update: Partial<Pick<Resource, "title" | "resource_type" | "url" | "notes">>;
+        Relationships: [];
+      };
+      goal_resources: {
+        Row: { user_id: string; goal_id: string; resource_id: string };
+        Insert: { goal_id: string; resource_id: string };
+        Update: never;
+        Relationships: [];
+      };
       activities: {
         Row: Activity;
         Insert: ActivityFields & Pick<Activity, "goal_id" | "creation_token">;
@@ -67,6 +93,13 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: {
+      save_learning_resource: {
+        Args: { p_id: string; p_title: string; p_type: ResourceType; p_url: string | null;
+          p_notes: string | null; p_goals: string[]; p_version: string | null };
+        Returns: boolean;
+      };
+      learning_resources: { Args: { p_goal?: string }; Returns: Resource[] };
+      resource_goal_choices: { Args: { p_resource?: string }; Returns: (Choice & { assigned: boolean })[] };
       create_first_goal: {
         Args: {
           p_display_name: string;

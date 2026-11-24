@@ -73,3 +73,13 @@ On a disposable migrated database, run `supabase/tests/goal_activities.sql`. Run
 3. Edit the duration and notes. Open two copies of the form, save one, and confirm that an older edit or deletion prompts you to reopen history.
 4. Expand **Delete activity**. Confirm deletion and verify the other entry remains. As a different learner, verify that the first learner’s history and entries are inaccessible.
 5. Time a basic entry with a learner during the pilot. The PRD target is 30–60 seconds. Resource selection follows in F05.
+
+## M2 saved resources (F05)
+
+Run all database migrations on a disposable stack, then execute `supabase/tests/learning_resources.sql`.
+Use `npm run test:account` with the [local account test setup](../engineering/account-setup.md) for the browser flow.
+
+1. Open Saved resources on the dashboard. Save a book with only its title and type. The activity history should be unchanged.
+2. Assign the book to one goal and log two activities with that book under a second goal. Filter by each goal and by source type. The book should appear once under either goal and disappear for a different type.
+3. Change the book’s title, notes or assignments. An older edit should prompt you to reopen the latest version. A second account cannot access the book or attach it to an activity.
+4. Confirm removal of the book. Both activities should remain, with their resource selection cleared. Existing activities without a resource must still open and save.

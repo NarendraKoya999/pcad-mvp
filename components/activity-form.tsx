@@ -1,17 +1,19 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import type { Choice } from "@/lib/resource";
 import { activityTypes } from "@/lib/activity";
 import { changeActivity, type ActivityTarget } from "@/app/goals/[id]/activities/actions";
 import type { Activity } from "@/lib/supabase/database";
 import { Field } from "./ui/field";
 import { FormStatus, Submit } from "./ui/form-status";
 
-export function ActivityForm({ activity, target, date }: {
-  activity?: Activity; target: ActivityTarget; date: string;
+export function ActivityForm({ activity, target, date, resources }: {
+  activity?: Activity; target: ActivityTarget; date: string; resources: Choice[];
 }) {
   const [state, action, pending] = useActionState(changeActivity.bind(null, target), {});
   const [type, setType] = useState<string>(activity?.activity_type ?? "");
+  const [resource, setResource] = useState(activity?.resource_id ?? "");
   const [notes, setNotes] = useState(activity?.notes ?? "");
   return <>
     <form action={action} className="stack">
@@ -27,6 +29,13 @@ export function ActivityForm({ activity, target, date }: {
       </div>
       <Field name="activity_date" label="Activity date" type="date" defaultValue={activity?.activity_date ?? date}
         error={state.fields?.activity_date} />
+      <div className="field"><label htmlFor="resource_id">Saved resource (optional)</label>
+        <select name="resource_id" id="resource_id" value={resource} onChange={e => setResource(e.target.value)}
+          aria-invalid={!!state.fields?.resource_id} aria-describedby={state.fields?.resource_id ? "resource-error" : undefined}>
+          <option value="">No resource</option>{resources.map(r => <option key={r.id} value={r.id}>{r.title}</option>)}
+        </select>
+        {state.fields?.resource_id && <small id="resource-error" role="alert">{state.fields.resource_id}</small>}
+      </div>
       <Field name="duration_minutes" label="Minutes (optional)" type="number" min={1} step={1} max={2147483647}
         required={false} defaultValue={activity?.duration_minutes ?? ""} error={state.fields?.duration_minutes} />
       <div className="field">
