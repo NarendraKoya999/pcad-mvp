@@ -4,7 +4,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
 a,button,input,select { -webkit-tap-highlight-color: transparent; }
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { outline: 3px solid #aa5936; outline-offset: 4px; }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible { outline: 3px solid #aa5936; outline-offset: 4px; }
 .skip { position:absolute; left:1rem; top:-5rem; background:white; padding:.7rem; z-index:2; }
 .skip:focus { top:1rem; }
 .masthead { border-bottom:1px solid var(--line); padding:1rem clamp(1.25rem,5vw,5.5rem); }
@@ -24,7 +24,7 @@ h1 { font-size:clamp(2.7rem,4.4vw,3.9rem); }
 .field { gap:.4rem; }
 label { font-size:.92rem; font-weight:600; }
 small { color:var(--mute); font-size:.85rem; }
-input, select { width:100%; min-width:0; border:1px solid #93a59a; background:#fffefa; border-radius:.4rem; min-height:2.9rem; padding:.65rem .85rem; color:var(--ink); }
+input, select, textarea { width:100%; min-width:0; border:1px solid #93a59a; background:#fffefa; border-radius:.4rem; min-height:2.9rem; padding:.65rem .85rem; color:var(--ink); }
 [aria-invalid="true"] { border-color:#943f2e; }
 .primary { display:flex; gap:1rem; align-items:center; justify-content:space-between; background:#244b3c; color:white; padding:.8rem 1.1rem; min-height:2.9rem; border-radius:.4rem; font-weight:600; }
 .primary:hover { background:#173b2d; }
@@ -57,3 +57,12 @@ button:disabled { cursor:wait; opacity:.7; }
 .goal-action { display:inline-block; margin-top:1rem; }
 .goal-description { margin-top:.75rem; color:var(--mute); }
 .goal-card + .workspace-nav, .profile-panel > h1 + form { margin-top:1.5rem; }
+
+.goal-links { display:flex; flex-wrap:wrap; gap:0 1.5rem; }
+.activity-notes { white-space:pre-wrap; }
+.activity-delete { margin:2rem 0; color:#783121; }
+.activity-delete summary { cursor:pointer; }
+.activity-delete form { margin-top:1rem; }
+.activity-delete input[type="checkbox"] { width:auto; min-height:0; }
+.activity-delete button { background:#783121; }
+textarea { resize:vertical; }
