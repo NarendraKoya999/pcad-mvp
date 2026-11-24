@@ -6,19 +6,28 @@ import { sessionClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Learning dashboard" };
 
-export default async function DashboardPage() {
+const pageSize = 12;
+
+export default async function DashboardPage({ searchParams }: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const requestedPage = Number((await searchParams).page ?? 1);
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 && requestedPage < 1000000 ? requestedPage : 1;
+  const offset = (page - 1) * pageSize;
   const db = await sessionClient("read");
   const { data: { user }, error: authError } = await db.auth.getUser();
   if (authError && (!authError.status || authError.status >= 500)) throw new Error("Account service unavailable");
   if (!user) redirect("/sign-in");
 
   const [goalResult, profileResult] = await Promise.all([
-    db.from("goals").select("title, skill_category, target_outcome, start_date, target_date, status")
-      .eq("user_id", user.id).eq("is_first_goal", true).maybeSingle(),
+    db.from("goals").select("id, title, skill_category, target_outcome, description, start_date, target_date, status")
+      .eq("user_id", user.id).order("created_at", { ascending: false }).order("id", { ascending: false })
+      .range(offset, offset + pageSize),
     db.from("profiles").select("display_name, timezone").eq("id", user.id).maybeSingle(),
   ]);
-  const goal = goalResult.data;
+  const goals = goalResult.data ?? [];
   const failed = goalResult.error || profileResult.error;
+  if (!failed && !goals.length && page > 1) redirect("/dashboard");
   return <section className="profile-panel">
     <nav className="workspace-nav" aria-label="Account">
       <Link href="/profile" className="text-link">Your profile</Link>
@@ -28,15 +37,22 @@ export default async function DashboardPage() {
       <h1>Learning dashboard</h1>
       <p className="intro" role="alert">Your learning information could not be loaded.</p>
       <a href="/dashboard" className="text-link">Reload dashboard</a>
-    </> : goal ? <>
+    </> : goals.length ? <>
       <h1>Learning dashboard</h1>
-      <section className="goal-card" aria-label="First learning goal">
+      <Link href="/goals/new" prefetch={false} className="text-link goal-action">Add a goal</Link>
+      {goals.slice(0, pageSize).map(goal => <section className="goal-card" key={goal.id} aria-label={goal.title}>
         <p className="goal-skill">{goal.skill_category} · {goal.status}</p>
         <h2>{goal.title}</h2>
         <p>{goal.target_outcome}</p>
+        {goal.description && <p className="goal-description">{goal.description}</p>}
         <dl><dt>Start date</dt><dd>{goal.start_date}</dd>
           {goal.target_date && <><dt>Target date</dt><dd>{goal.target_date}</dd></>}</dl>
-      </section>
+        <Link href={"/goals/" + goal.id} className="text-link goal-action" aria-label={"Edit " + goal.title}>Edit goal</Link>
+      </section>)}
+      {(page > 1 || goals.length > pageSize) && <nav className="workspace-nav" aria-label="Goal pages">
+        {page > 1 && <Link href={"/dashboard?page=" + (page - 1)} className="text-link">Previous goals</Link>}
+        {goals.length > pageSize && <Link href={"/dashboard?page=" + (page + 1)} className="text-link">More goals</Link>}
+      </nav>}
     </> : <>
       <h1>Create your first goal.</h1>
       <p className="intro">Choose a skill and describe something you want to do with it.</p>

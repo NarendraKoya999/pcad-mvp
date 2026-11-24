@@ -6,7 +6,7 @@ type Profile = {
   updated_at: string;
 };
 
-type Goal = {
+export type Goal = {
   id: string;
   user_id: string;
   title: string;
@@ -17,6 +17,7 @@ type Goal = {
   target_date: string | null;
   status: "active" | "paused" | "completed" | "archived";
   is_first_goal: boolean;
+  creation_token: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -27,8 +28,9 @@ export type Database = {
       goals: {
         Row: Goal;
         Insert: Pick<Goal, "title" | "skill_category" | "target_outcome" | "start_date"> &
-          Partial<Pick<Goal, "target_date" | "is_first_goal">>;
-        Update: never;
+          Partial<Pick<Goal, "target_date" | "is_first_goal" | "description" | "creation_token">>;
+        Update: Partial<Pick<Goal, "title" | "skill_category" | "target_outcome" | "description" |
+          "start_date" | "target_date" | "status">>;
         Relationships: [];
       };
       profiles: {

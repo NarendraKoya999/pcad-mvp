@@ -103,6 +103,23 @@ test("two learners register, access their own profiles and recover an account", 
   await first.getByRole("button", { name: "Save profile" }).click();
   await first.getByText("Profile saved.", { exact: true }).waitFor();
 
+  await first.getByRole("link", { name: "Learning dashboard" }).click();
+  await first.getByRole("link", { name: "Add a goal" }).click();
+  await first.getByLabel("Learning goal", { exact: true }).fill("Build a report");
+  await first.getByLabel("Skill", { exact: true }).fill("SQL");
+  await first.getByLabel("What do you want to be able to do?").fill("Publish a report");
+  await first.getByRole("button", { name: "Create goal" }).click();
+  await first.getByRole("link", { name: "Edit Build a report" }).click();
+  await first.getByLabel("Status", { exact: true }).selectOption("completed");
+  const editURL = first.url();
+  await first.getByRole("button", { name: "Confirm completion" }).click();
+  await first.getByText("SQL · completed", { exact: true }).waitFor();
+  await second.goto(editURL);
+  assert.equal(await second.getByLabel("Status", { exact: true }).count(), 0);
+  await second.goto(site + "/dashboard");
+  await second.getByRole("heading", { name: "Learn SQL" }).waitFor();
+  assert.equal(await second.getByRole("heading", { name: "Build a report" }).count(), 0);
+
   const owner = await getTestSession(emailA, secretA);
   const other = await getTestSession(emailB, secretB);
   for (const method of ["GET", "PATCH"]) {
