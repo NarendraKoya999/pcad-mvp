@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 import test from "node:test";
+import { checkResources } from "./resource-flow.mjs";
 import { checkActivities } from "./activity-flow.mjs";
 import { chromium } from "playwright";
 
@@ -122,6 +123,7 @@ test("two learners register, access their own profiles and recover an account", 
   assert.equal(await second.getByRole("heading", { name: "Build a report" }).count(), 0);
 
   await checkActivities(first, "Build a report");
+  await checkResources(first, "Learn SQL", "Build a report");
   const owner = await getTestSession(emailA, secretA);
   const other = await getTestSession(emailB, secretB);
   for (const method of ["GET", "PATCH"]) {

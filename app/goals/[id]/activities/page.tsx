@@ -15,7 +15,7 @@ export default async function HistoryPage({ params, searchParams }: {
   const requested = Number((await searchParams).page ?? 1);
   const page = Number.isSafeInteger(requested) && requested > 0 && requested < 1000000 ? requested : 1;
   const start = (page - 1) * pageSize;
-  const { data, error } = await db.from("activities").select("id, title, activity_type, activity_date, duration_minutes, notes")
+  const { data, error } = await db.from("activities").select("id, title, activity_type, activity_date, duration_minutes, notes, resource_id")
     .eq("user_id", user.id).eq("goal_id", id).order("activity_date", { ascending: false }).order("id", { ascending: false })
     .range(start, start + pageSize);
   if (error) throw new Error("Could not load activity history");
@@ -31,6 +31,7 @@ export default async function HistoryPage({ params, searchParams }: {
       <h2>{a.title}</h2>
       <p><time dateTime={a.activity_date}>{a.activity_date}</time>{a.duration_minutes && " · " + a.duration_minutes + " min"}</p>
       {a.notes && <p className="goal-description activity-notes">{a.notes}</p>}
+      {a.resource_id && <p><Link className="text-link goal-action" href={"/resources/" + a.resource_id}>View saved resource</Link></p>}
       <Link className="text-link goal-action" href={path + "/" + a.id} aria-label={"Edit " + a.title}>Edit activity</Link>
     </article>)}
     {(page > 1 || data.length > pageSize) && <nav className="workspace-nav" aria-label="Activity pages">

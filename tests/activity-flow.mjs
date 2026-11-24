@@ -21,6 +21,7 @@ export async function checkActivities(page, goalTitle) {
   await recent.getByText("2026-01-12 · Practicing · Practice").waitFor();
   await recent.getByText("2026-01-10 · Reading · Consumption").waitFor();
   await recent.getByRole("link", { name: "Practice a join" }).click();
+  await page.getByRole("heading", { name: "Edit activity" }).waitFor();
   const stale = await page.context().newPage();
   await stale.goto(page.url());
   await stale.getByLabel("Activity title").waitFor();

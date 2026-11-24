@@ -34,6 +34,7 @@ export default async function DashboardPage({ searchParams }: {
   return <section className="profile-panel">
     <nav className="workspace-nav" aria-label="Account">
       <Link href="/profile" className="text-link">Your profile</Link>
+      <Link href="/resources" className="text-link">Saved resources</Link>
       <SignOut />
     </nav>
     {failed ? <>

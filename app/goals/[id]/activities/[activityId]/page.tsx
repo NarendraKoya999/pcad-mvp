@@ -2,6 +2,7 @@ import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { notFound } from "next/navigation";
 import { z } from "zod";
+import { resourceChoices } from "@/lib/resource-data";
 import { ActivityForm } from "@/components/activity-form";
 import { readActivityGoal } from "../data";
 
@@ -12,7 +13,8 @@ export default async function ActivityPage({ params }: { params: Promise<{ id: s
   const { db, user, goal } = await readActivityGoal(id);
   const creating = activityId === "new";
   if (!creating && !z.uuid().safeParse(activityId).success) notFound();
-  const [activity, profile] = await Promise.all([
+  const [resources, activity, profile] = await Promise.all([
+    resourceChoices(db, user.id),
     creating ? null : db.from("activities").select("*").eq("user_id", user.id).eq("goal_id", id).eq("id", activityId).maybeSingle(),
     creating ? db.from("profiles").select("timezone").eq("id", user.id).maybeSingle() : null,
   ]);
@@ -26,7 +28,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ id: s
     <nav className="workspace-nav"><Link href={"/goals/" + id + "/activities"} className="text-link">Activity history</Link></nav>
     <h1>{creating ? "Log an activity" : "Edit activity"}</h1>
     <p className="intro">{goal.title}</p>
-    <ActivityForm key={record?.updated_at ?? "new"} activity={record} date={date}
+    <ActivityForm key={record?.updated_at ?? "new"} activity={record} date={date} resources={resources}
       target={record ? { goalId: id, id: record.id, version: record.updated_at } : { goalId: id, token: randomUUID() }} />
   </section>;
 }

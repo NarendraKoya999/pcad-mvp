@@ -13,6 +13,8 @@ const durationMessage = "Enter a positive whole number of minutes.";
 const fields = z.object({
   title: z.string().trim().min(1, "Enter an activity title.").max(160),
   activity_type: z.enum(activityTypes, "Choose an activity type."),
+  resource_id: z.union([z.literal(""), z.uuid("Choose an available resource.")]).optional()
+    .transform(value => value || null),
   activity_date: z.iso.date("Choose a valid date."),
   duration_minutes: z.union([z.literal("").transform(() => null),
     z.string().regex(/^\d+$/, durationMessage).transform(Number).pipe(z.int().positive(durationMessage).max(2147483647))]),
@@ -52,6 +54,7 @@ export async function changeActivity(target: ActivityTarget, _: FormState, form:
     revalidatePath(path + "/new");
   }
   revalidatePath(path);
+  revalidatePath("/resources");
   revalidatePath("/dashboard");
   redirect(path);
 }

@@ -66,3 +66,9 @@ button:disabled { cursor:wait; opacity:.7; }
 .activity-delete input[type="checkbox"] { width:auto; min-height:0; }
 .activity-delete button { background:#783121; }
 textarea { resize:vertical; }
+
+.resource-filters { margin-top:1.5rem; }
+.resource-filters button { align-self:flex-start; }
+.goal-options label { display:block; padding:.4rem 0; overflow-wrap:anywhere; }
+.goal-options input { width:auto; min-height:0; }
+.goal-options legend { font-weight:600; }
