@@ -1,6 +1,6 @@
 # Milestone backlog
 
-**Current work: M2 learning workflow.** First-goal onboarding opens after sign-in and saves the learner’s profile and first goal together. Learners can add goals, edit their details and manually change their status. Learners can log, edit and delete activities under a selected goal and revisit them in date order (F04). Learners can also save a resource, assign it to goals, and reuse it in multiple activities (F05). The next feature is the human-written reflection questionnaire (F06). M2 still needs timed usability checks. Resolve PD-03 before implementing removal of goals with history. Hosted password recovery and session expiry/refresh checks are still pending for M1.
+**Current work: M3 reflection and evidence.** First-goal onboarding opens after sign-in and saves the learner’s profile and first goal together. Learners can add goals, edit their details and manually change their status. Learners can log, edit and delete activities under a selected goal and revisit them in date order (F04). Learners can also save a resource, assign it to goals, and reuse it in multiple activities (F05). The guided reflection questionnaire (F06) adds editable answers and private history. The next feature records practice and outcomes against a goal (F07). M2 still needs timed usability checks. Resolve PD-03 before implementing removal of goals with history. Hosted password recovery and session expiry/refresh checks are still pending for M1.
 
 | Milestone | Work to track in GitHub | Ready to close when |
 |---|---|---|

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { invalid, type FormState } from "@/lib/forms";
 import { resourceTypes } from "@/lib/resource";
-import { resourceSession } from "@/lib/resource-data";
+import { learnerSession } from "@/lib/supabase/server";
 
 const fields = z.object({
   title: z.string().trim().min(1, "Enter a resource title.").max(160),
@@ -18,7 +18,7 @@ const fields = z.object({
 });
 
 export async function saveResource(id: string, version: string | null, _: FormState, form: FormData): Promise<FormState> {
-  const { db, user } = await resourceSession("write");
+  const { db, user } = await learnerSession("write");
   let saved;
   if (form.get("intent") === "remove") {
     if (!version || form.get("confirm") !== "yes") return { error: "Confirm removal of this resource." };

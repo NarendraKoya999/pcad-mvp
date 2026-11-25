@@ -32,7 +32,9 @@ export default async function HistoryPage({ params, searchParams }: {
       <p><time dateTime={a.activity_date}>{a.activity_date}</time>{a.duration_minutes && " · " + a.duration_minutes + " min"}</p>
       {a.notes && <p className="goal-description activity-notes">{a.notes}</p>}
       {a.resource_id && <p><Link className="text-link goal-action" href={"/resources/" + a.resource_id}>View saved resource</Link></p>}
-      <Link className="text-link goal-action" href={path + "/" + a.id} aria-label={"Edit " + a.title}>Edit activity</Link>
+      <div className="goal-links"><Link href={"/reflections/" + a.id} className="text-link goal-action"
+        aria-label={"Reflect on " + a.title}>Reflect</Link>
+      <Link className="text-link goal-action" href={path + "/" + a.id} aria-label={"Edit " + a.title}>Edit activity</Link></div>
     </article>)}
     {(page > 1 || data.length > pageSize) && <nav className="workspace-nav" aria-label="Activity pages">
       {page > 1 && <Link href={path + "?page=" + (page - 1)} className="text-link">Newer activities</Link>}

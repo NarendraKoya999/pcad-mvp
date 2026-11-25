@@ -1,17 +1,8 @@
 import "server-only";
-import { redirect } from "next/navigation";
 import { sessionClient } from "./supabase/server";
 import type { Choice } from "./resource";
 
 type Client = Awaited<ReturnType<typeof sessionClient>>;
-
-export async function resourceSession(mode: "read" | "write") {
-  const db = await sessionClient(mode);
-  const { data: { user }, error } = await db.auth.getUser();
-  if (error && (!error.status || error.status >= 500)) throw new Error("Account service unavailable");
-  if (!user) redirect("/sign-in");
-  return { db, user };
-}
 
 // Page the picker data so libraries above the API row limit still work.
 async function allChoices<T extends Choice>(read: (start: number, end: number) =>
