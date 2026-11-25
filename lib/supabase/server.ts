@@ -1,4 +1,5 @@
 import "server-only";
+import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
@@ -28,4 +29,12 @@ export function recoveryClient() {
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
+}
+
+export async function learnerSession(mode: "read" | "write") {
+  const db = await sessionClient(mode);
+  const { data: { user }, error } = await db.auth.getUser();
+  if (error && (!error.status || error.status >= 500)) throw new Error("Account service unavailable");
+  if (!user) redirect("/sign-in");
+  return { db, user };
 }

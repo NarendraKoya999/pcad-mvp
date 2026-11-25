@@ -3,13 +3,14 @@ import { randomUUID } from "node:crypto";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { ResourceForm } from "@/components/resource-form";
-import { goalChoices, resourceSession } from "@/lib/resource-data";
+import { goalChoices } from "@/lib/resource-data";
+import { learnerSession } from "@/lib/supabase/server";
 
 export const metadata = { title: "Learning resource" };
 
 export default async function ResourcePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { db, user } = await resourceSession("read");
+  const { db, user } = await learnerSession("read");
   const creating = id === "new";
   if (!creating && !z.uuid().safeParse(id).success) notFound();
   const result = creating ? null : await db.from("resources").select("*")

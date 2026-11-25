@@ -83,3 +83,14 @@ Use `npm run test:account` with the [local account test setup](../engineering/ac
 2. Assign the book to one goal and log two activities with that book under a second goal. Filter by each goal and by source type. The book should appear once under either goal and disappear for a different type.
 3. Change the book’s title, notes or assignments. An older edit should prompt you to reopen the latest version. A second account cannot access the book or attach it to an activity.
 4. Confirm removal of the book. Both activities should remain, with their resource selection cleared. Existing activities without a resource must still open and save.
+
+## M3 guided reflections (F06)
+
+Apply the migrations to a disposable Supabase project and run `supabase/tests/activity_reflections.sql`.
+Run `npm run test:account` using the [local account test setup](../engineering/account-setup.md).
+
+1. Open a logged activity from its goal history and choose **Reflect**. Save answers to the first four questions. The improvement and follow-ups can be left blank.
+2. Choose “Too many resource choices” and “No practical activity”. Answer both follow-ups, save, then reopen from **My reflections**. Both answers should persist.
+3. Change the difficulty to “Unclear next step”. Its follow-up should replace the resource question, while the independent practice follow-up retains its answer. Save and switch back. The removed branch should be blank.
+4. Try an outdated edit in another tab. The learner should be able to reopen the saved version without overwriting it. A second account must have no access to the reflection or its activity link.
+5. Confirm deletion of a disposable activity after reading the reflection warning. Its reflection should disappear from history while other reflections remain.

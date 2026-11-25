@@ -1,3 +1,4 @@
+import type { ReflectionAnswers } from "@/lib/reflection";
 import type { ActivityType } from "@/lib/activity";
 
 import type { Choice, ResourceType } from "@/lib/resource";
@@ -55,9 +56,30 @@ export type Activity = {
 type ActivityFields = Pick<Activity, "title" | "activity_type" | "activity_date"> &
   Partial<Pick<Activity, "duration_minutes" | "notes" | "resource_id">>;
 
+export type Reflection = ReflectionAnswers & {
+  activity_id: string;
+  user_id: string;
+  submission_token: string;
+  questionnaire_version: number;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
+      reflections: {
+        Row: Reflection;
+        Insert: ReflectionAnswers & Pick<Reflection, "activity_id" | "submission_token">;
+        Update: Partial<ReflectionAnswers>;
+        Relationships: [{
+          foreignKeyName: "reflections_activity_fk";
+          columns: ["user_id", "activity_id"];
+          isOneToOne: true;
+          referencedRelation: "activities";
+          referencedColumns: ["user_id", "id"];
+        }];
+      };
       resources: {
         Row: Resource;
         Insert: Pick<Resource, "title" | "resource_type"> & Partial<Pick<Resource, "id" | "url" | "notes">>;

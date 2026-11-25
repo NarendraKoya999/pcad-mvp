@@ -53,6 +53,10 @@ export async function changeActivity(target: ActivityTarget, _: FormState, form:
     }
     revalidatePath(path + "/new");
   }
+  if (deleting && "id" in target) {
+    revalidatePath("/reflections");
+    revalidatePath("/reflections/" + target.id);
+  }
   revalidatePath(path);
   revalidatePath("/resources");
   revalidatePath("/dashboard");

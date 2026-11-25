@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { resourceTypes } from "@/lib/resource";
-import { goalChoices, resourceSession } from "@/lib/resource-data";
+import { goalChoices } from "@/lib/resource-data";
+import { learnerSession } from "@/lib/supabase/server";
 
 export const metadata = { title: "Saved resources" };
 const pageSize = 20;
@@ -15,7 +16,7 @@ export default async function ResourcesPage({ searchParams }: {
   const goal = z.uuid().safeParse(filters.goal).data;
   const requested = Number(filters.page);
   const page = Number.isSafeInteger(requested) && requested > 0 && requested < 1000000 ? requested : 1;
-  const { db } = await resourceSession("read");
+  const { db } = await learnerSession("read");
   let query = db.rpc("learning_resources", goal ? { p_goal: goal } : {});
   if (type) query = query.eq("resource_type", type);
   const start = (page - 1) * pageSize;
