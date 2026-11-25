@@ -54,6 +54,7 @@ export async function changeActivity(target: ActivityTarget, _: FormState, form:
     revalidatePath(path + "/new");
   }
   if (deleting && "id" in target) {
+    revalidatePath("/goals/" + target.goalId + "/outputs", "layout");
     revalidatePath("/reflections");
     revalidatePath("/reflections/" + target.id);
   }

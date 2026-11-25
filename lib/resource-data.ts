@@ -26,3 +26,9 @@ export function resourceChoices(db: Client, userId: string) {
   return allChoices((start, end) => db.from("resources").select("id, title").eq("user_id", userId)
     .order("title").order("id").range(start, end));
 }
+
+export function goalActivityChoices(db: Client, userId: string, goalId: string) {
+  return allChoices((start, end) => db.from("activities").select("id, title, activity_date")
+    .eq("user_id", userId).eq("goal_id", goalId).order("activity_date", { ascending: false })
+    .order("id").range(start, end));
+}
