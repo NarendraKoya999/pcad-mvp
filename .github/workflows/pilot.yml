@@ -1,0 +1,46 @@
+name: Pilot acceptance
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  learning-journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 3.4.0
+      - name: Start disposable Supabase and check every SQL fixture
+        run: |
+          supabase start > /dev/null
+          status=$(supabase status -o json)
+          for fixture in supabase/tests/*.sql; do
+            echo "Checking $fixture"
+            psql "$(jq -er '.DB_URL' <<< "$status")" -X -v ON_ERROR_STOP=1 -f "$fixture" > /dev/null
+          done
+          echo "SUPABASE_URL=$(jq -er '.API_URL' <<< "$status")" >> "$GITHUB_ENV"
+          echo "SUPABASE_PUBLISHABLE_KEY=$(jq -er '.PUBLISHABLE_KEY // .ANON_KEY' <<< "$status")" >> "$GITHUB_ENV"
+      - run: npx playwright install --with-deps chromium
+      - name: Test signup, learning records, review, sign-out and recovery at both widths
+        run: |
+          npm start > "$RUNNER_TEMP/pcad-next.log" 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 http://localhost:3000/sign-in > /dev/null
+          PCAD_TEST_VIEWPORT=desktop npm run test:account
+          PCAD_TEST_VIEWPORT=mobile npm run test:account

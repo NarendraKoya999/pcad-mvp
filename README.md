@@ -2,7 +2,7 @@
 
 PCAD helps a self-directed learner answer a practical question at the end of the week: “What did I try, what did I produce, and what will I do next?” The first pilot follows a learner working toward a SQL portfolio project. A saved tutorial, a recorded learning session and a completed query exercise each count as a different kind of record.
 
-**Project stage:** M0 is complete. M1 includes email registration, verification, sign-in, password recovery and a private editable profile. M2 begins with first-goal onboarding and a private dashboard. PRD v1.0.1 records the owner’s decision to build before interviews.
+**Project stage:** Goals, resources, activities, reflections, practice evidence, the dashboard and weekly reviews are deployed. M5 is verifying the first pilot against the [twelve acceptance criteria](docs/delivery/pilot-readiness.md).
 
 | When you need to… | Open |
 |---|---|

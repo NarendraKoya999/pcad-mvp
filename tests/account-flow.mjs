@@ -87,14 +87,16 @@ async function getTestSession(email, secret) {
   return response.json();
 }
 
-test("two learners register, access their own profiles and recover an account", { timeout: 150000 }, async t => {
+test("two learners register, access their own profiles and recover an account", { timeout: 300000 }, async t => {
   checkLocalSetup();
   const browser = await chromium.launch({ executablePath: process.env.PCAD_CHROMIUM || undefined });
   t.after(() => browser.close());
   const desktop = await browser.newContext();
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const first = await desktop.newPage();
-  const second = await mobile.newPage();
+  const viewport = process.env.PCAD_TEST_VIEWPORT ?? "desktop";
+  assert.ok(["mobile", "desktop"].includes(viewport), "Choose desktop or mobile.");
+  const first = await (viewport === "mobile" ? mobile : desktop).newPage();
+  const second = await (viewport === "mobile" ? desktop : mobile).newPage();
   const id = randomUUID();
   const emailA = "pcad-a-" + id + "@example.net";
   const emailB = "pcad-b-" + id + "@example.net";
@@ -146,8 +148,11 @@ test("two learners register, access their own profiles and recover an account", 
   }
   await first.getByRole("button", { name: "Sign out" }).click();
   await first.waitForURL("**/sign-in");
-  await first.goto(site + "/profile");
-  await first.waitForURL("**/sign-in");
+  for (const route of ["/profile", "/dashboard", "/goals/new", "/resources", "/reflections", "/reviews", "/reviews/current"]) {
+    await first.goto(site + route);
+    await first.waitForURL("**/sign-in");
+    await first.getByRole("button", { name: "Sign in" }).waitFor();
+  }
   await login(first, emailA, secretA);
   await first.waitForURL("**/dashboard");
   await first.getByRole("heading", { name: "Learn SQL" }).waitFor();
