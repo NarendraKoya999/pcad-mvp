@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 import test from "node:test";
+import { checkWeeklyDashboard } from "./weekly-dashboard-flow.mjs";
 import { checkOutputs } from "./output-flow.mjs";
 import { checkReflections } from "./reflection-flow.mjs";
 import { checkResources } from "./resource-flow.mjs";
@@ -128,6 +129,7 @@ test("two learners register, access their own profiles and recover an account", 
   await checkResources(first, "Learn SQL", "Build a report");
   await checkReflections(first, "Build a report", "Read chapter one");
   await checkOutputs(first, "Build a report", "Read chapter one");
+  await checkWeeklyDashboard(first);
   const owner = await getTestSession(emailA, secretA);
   const other = await getTestSession(emailB, secretB);
   for (const method of ["GET", "PATCH"]) {

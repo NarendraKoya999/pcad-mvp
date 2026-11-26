@@ -105,3 +105,14 @@ Run `npm run test:account` with the [local account test setup](../engineering/ac
 3. Edit an output and confirm its date, link and confidence after reload. A stale edit or deletion must prompt the learner to reopen the latest version.
 4. Delete the linked activity after reading the warning. The output must retain its goal and completion details. Confirm deletion of one output and verify the dashboard total decreases by one.
 5. Use two learners and two goals to verify privacy and rejection of mismatched activity links. A goal’s list contains only its own outputs.
+
+## M4 weekly learning dashboard (F08)
+
+Apply all migrations to a disposable Supabase stack. Run `supabase/tests/weekly_dashboard.sql`
+and then `npm run test:account` using the [local account setup](../engineering/account-setup.md).
+
+1. In the same Monday–Sunday week log a 30-minute watching session and an untimed practice session, submit one reflection, and record two completed outputs. Expect 2 sessions, 30 recorded minutes across 1 of 2 sessions, 1 practice session, 2 outputs and 1 reflection. Save a resource and verify these values stay the same.
+2. Filter by goal. Compare the weekly totals, all eight activity type counts, and the five most recent activities with that goal’s records. The timeline can include older weeks. The all-time output count covers every goal.
+3. Verify Sunday and the following Monday fall into separate weeks. With only untimed sessions, the dashboard should say “No duration recorded.” With zero sessions it should explain how to log one.
+4. Save, reopen, edit and clear a next action. In two tabs confirm that an older submission cannot overwrite a newer one. A second learner sees only their own totals and plan.
+5. At mobile and desktop widths check the chart, its exact count table, active goal outcomes and links to recent reflections.

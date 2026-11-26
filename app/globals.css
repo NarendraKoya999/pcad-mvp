@@ -72,3 +72,22 @@ textarea { resize:vertical; }
 .goal-options label { display:block; padding:.4rem 0; overflow-wrap:anywhere; }
 .goal-options input { width:auto; min-height:0; }
 .goal-options legend { font-weight:600; }
+
+.weekly-panel { margin:1.5rem 0; padding:1.25rem; background:#edf1e8; border:1px solid var(--line); border-radius:.45rem; }
+.weekly-panel h2 { font:2.2rem/1.15 "Instrument Serif",Georgia,serif; }
+.dashboard-filter { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem 1rem; margin:1rem 0; }
+.dashboard-filter .field { flex:1 1 13rem; min-width:0; }
+.dashboard-filter button { min-height:2.75rem; }
+.week-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.2rem 0; }
+.week-metrics dd { font:2.1rem/1.15 "Instrument Serif",Georgia,serif; }
+.week-distribution { margin:1rem 0; }
+.week-distribution summary { cursor:pointer; font-weight:600; }
+.week-distribution table { width:100%; margin-top:.6rem; }
+.week-distribution th,.week-distribution td { padding:.25rem; text-align:left; border-bottom:1px solid var(--line); }
+.week-distribution tbody th { font-weight:400; }
+.week-distribution td,.week-distribution th:last-child { text-align:right; }
+.week-empty,.next-action { margin-top:1rem; }
+
+.distribution-title { margin:1.2rem 0 .5rem; font-weight:600; }
+.activity-distribution { min-width:0; }
+.goal-group-title { font:1.65rem/1.2 "Instrument Serif",Georgia,serif; margin:1.7rem 0 -.8rem; }
