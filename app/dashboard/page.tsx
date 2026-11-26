@@ -53,6 +53,7 @@ export default async function DashboardPage({ searchParams }: {
       <Link href="/profile" className="text-link">Your profile</Link>
       <Link href="/resources" className="text-link">Saved resources</Link>
       <Link href="/reflections" className="text-link">My reflections</Link>
+      <Link href="/reviews" className="text-link">Weekly reviews</Link>
       <SignOut />
     </nav>
     {failed ? <>
