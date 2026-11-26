@@ -48,6 +48,7 @@ export async function checkReflections(page, goalTitle, activityTitle) {
   await save.click();
   await review.waitFor();
   await page.reload();
+  await review.waitFor();
   assert.equal(await review.count(), 1);
   await review.click();
   assert.equal(await understanding.inputValue(), "I can explain why the rows match.");

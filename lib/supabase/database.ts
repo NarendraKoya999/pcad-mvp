@@ -15,8 +15,21 @@ export type Resource = {
   updated_at: string;
 };
 
+export type WeeklySummary = {
+  week_start: string;
+  week_end: string;
+  sessions: number;
+  recorded_minutes: number | null;
+  timed_sessions: number;
+  practice_sessions: number;
+  completed_outputs: number;
+  completed_reflections: number;
+  by_type: Partial<Record<ActivityType, number>>;
+};
+
 type Profile = {
   id: string;
+  next_action: string;
   display_name: string;
   timezone: string;
   created_at: string;
@@ -117,7 +130,13 @@ export type Database = {
         Row: Activity;
         Insert: ActivityFields & Pick<Activity, "goal_id" | "creation_token">;
         Update: Partial<ActivityFields>;
-        Relationships: [];
+        Relationships: [{
+          foreignKeyName: "activities_user_id_goal_id_fkey";
+          columns: ["user_id", "goal_id"];
+          isOneToOne: false;
+          referencedRelation: "goals";
+          referencedColumns: ["user_id", "id"];
+        }];
       };
       goals: {
         Row: Goal;
@@ -130,12 +149,16 @@ export type Database = {
       profiles: {
         Row: Profile;
         Insert: Pick<Profile, "display_name"> & Partial<Pick<Profile, "timezone">>;
-        Update: Partial<Pick<Profile, "display_name" | "timezone">>;
+        Update: Partial<Pick<Profile, "display_name" | "timezone" | "next_action">>;
         Relationships: [];
       };
     };
     Views: Record<never, never>;
     Functions: {
+      weekly_learning_summary: {
+        Args: { p_day?: string; p_goal?: string };
+        Returns: WeeklySummary[];
+      };
       save_learning_resource: {
         Args: { p_id: string; p_title: string; p_type: ResourceType; p_url: string | null;
           p_notes: string | null; p_goals: string[]; p_version: string | null };

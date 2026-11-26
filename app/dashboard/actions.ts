@@ -1,10 +1,11 @@
 "use server";
 
+import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { goalFields, validGoalDates, dateError } from "@/lib/goal-fields";
 import { invalid, profileFields, type FormState } from "@/lib/forms";
-import { sessionClient } from "@/lib/supabase/server";
+import { learnerSession, sessionClient } from "@/lib/supabase/server";
 
 const onboarding = profileFields.extend(goalFields.shape).refine(validGoalDates, dateError);
 
@@ -30,4 +31,18 @@ export async function createFirstGoal(_: FormState, form: FormData): Promise<For
   revalidatePath("/profile");
   revalidatePath("/dashboard");
   return { message: "First goal saved." };
+}
+
+export async function saveNextAction(version: string, _: FormState, form: FormData): Promise<FormState> {
+  const parsed = z.object({ next_action: z.string().trim().max(500, "Use 500 characters or fewer.") })
+    .safeParse({ next_action: form.get("next_action") });
+  if (!parsed.success) return invalid(parsed.error);
+  const { db, user } = await learnerSession("write");
+  const result = await db.from("profiles").update(parsed.data).eq("id", user.id)
+    .eq("updated_at", version).select("id").maybeSingle();
+  if (result.error) return { error: "Could not save your next action. Try again." };
+  if (!result.data) return { error: "Your plan or profile changed. Reload the dashboard before saving again.",
+    next: { href: "/dashboard", label: "Reload dashboard" } };
+  revalidatePath("/dashboard");
+  return { message: parsed.data.next_action ? "Next action saved." : "Next action cleared." };
 }
