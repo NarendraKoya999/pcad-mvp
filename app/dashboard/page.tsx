@@ -20,13 +20,14 @@ export default async function DashboardPage({ searchParams }: {
   if (authError && (!authError.status || authError.status >= 500)) throw new Error("Account service unavailable");
   if (!user) redirect("/sign-in");
 
-  const [goalResult, profileResult, recent] = await Promise.all([
+  const [goalResult, profileResult, recent, outputs] = await Promise.all([
     db.from("goals").select("id, title, skill_category, target_outcome, description, start_date, target_date, status")
       .eq("user_id", user.id).order("created_at", { ascending: false }).order("id", { ascending: false })
       .range(offset, offset + pageSize),
     db.from("profiles").select("display_name, timezone").eq("id", user.id).maybeSingle(),
     db.from("activities").select("id, goal_id, title, activity_date, activity_type").eq("user_id", user.id)
       .order("activity_date", { ascending: false }).order("id", { ascending: false }).limit(5),
+    db.from("practice_evidence").select("id", { count: "exact", head: true }).eq("user_id", user.id),
   ]);
   const goals = goalResult.data ?? [];
   const failed = goalResult.error || profileResult.error;
@@ -44,7 +45,10 @@ export default async function DashboardPage({ searchParams }: {
       <a href="/dashboard" className="text-link">Reload dashboard</a>
     </> : goals.length ? <>
       <h1>Learning dashboard</h1>
-      <Link href="/goals/new" prefetch={false} className="text-link goal-action">Add a goal</Link>
+      {outputs.error || outputs.count === null
+        ? <p role="alert">The completed output count could not be loaded.</p>
+        : <p className="goal-action">Completed outputs across all goals · {outputs.count}</p>}
+      <div><Link href="/goals/new" prefetch={false} className="text-link goal-action">Add a goal</Link></div>
       {goals.slice(0, pageSize).map(goal => <section className="goal-card" key={goal.id} aria-label={goal.title}>
         <p className="goal-skill">{goal.skill_category} · {goal.status}</p>
         <h2>{goal.title}</h2>
@@ -54,6 +58,8 @@ export default async function DashboardPage({ searchParams }: {
           {goal.target_date && <><dt>Target date</dt><dd>{goal.target_date}</dd></>}</dl>
         <div className="goal-links"><Link href={"/goals/" + goal.id + "/activities"} className="text-link goal-action"
           aria-label={"Activity history for " + goal.title}>Activity history</Link>
+        <Link href={"/goals/" + goal.id + "/outputs"} className="text-link goal-action"
+          aria-label={"Completed outputs for " + goal.title}>Completed outputs</Link>
         <Link href={"/goals/" + goal.id} className="text-link goal-action" aria-label={"Edit " + goal.title}>Edit goal</Link></div>
       </section>)}
       {(page > 1 || goals.length > pageSize) && <nav className="workspace-nav" aria-label="Goal pages">

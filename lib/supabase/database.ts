@@ -1,3 +1,4 @@
+import type { EvidenceFields } from "@/lib/evidence";
 import type { ReflectionAnswers } from "@/lib/reflection";
 import type { ActivityType } from "@/lib/activity";
 
@@ -65,9 +66,29 @@ export type Reflection = ReflectionAnswers & {
   updated_at: string;
 };
 
+export type Evidence = EvidenceFields & {
+  id: string;
+  user_id: string;
+  goal_id: string;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
+      practice_evidence: {
+        Row: Evidence;
+        Insert: EvidenceFields & Pick<Evidence, "id" | "goal_id">;
+        Update: Partial<EvidenceFields>;
+        Relationships: [{
+          foreignKeyName: "evidence_activity_fk";
+          columns: ["user_id", "goal_id", "activity_id"];
+          isOneToOne: false;
+          referencedRelation: "activities";
+          referencedColumns: ["user_id", "goal_id", "id"];
+        }];
+      };
       reflections: {
         Row: Reflection;
         Insert: ReflectionAnswers & Pick<Reflection, "activity_id" | "submission_token">;

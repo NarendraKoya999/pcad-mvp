@@ -51,7 +51,7 @@ export function ActivityForm({ activity, target, date, resources }: {
       <summary>Delete activity</summary>
       <form action={action} className="stack">
         <input type="hidden" name="intent" value="delete" />
-        <p id="delete-effect">Deleting this activity also removes its saved reflection.</p>
+        <p id="delete-effect">Deleting this activity also removes its saved reflection. Completed outputs stay with their goal.</p>
         <label><input type="checkbox" aria-describedby="delete-effect" required name="confirm" value="yes" /> Permanently delete this activity</label>
         <Submit pending={pending}>Confirm deletion</Submit>
       </form>

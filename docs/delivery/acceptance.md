@@ -94,3 +94,14 @@ Run `npm run test:account` using the [local account test setup](../engineering/a
 3. Change the difficulty to “Unclear next step”. Its follow-up should replace the resource question, while the independent practice follow-up retains its answer. Save and switch back. The removed branch should be blank.
 4. Try an outdated edit in another tab. The learner should be able to reopen the saved version without overwriting it. A second account must have no access to the reflection or its activity link.
 5. Confirm deletion of a disposable activity after reading the reflection warning. Its reflection should disappear from history while other reflections remain.
+
+## M3 practice evidence (F07)
+
+On a disposable migrated Supabase stack, run `supabase/tests/practice_evidence.sql`.
+Run `npm run test:account` with the [local account test setup](../engineering/account-setup.md).
+
+1. Open a goal’s **Completed outputs**. Record a completed exercise with its type, title, description and date. Leave the activity, link and confidence blank.
+2. Add a second output linked to an activity in that goal. Provide a web link and a self-rated confidence from 1 (low) to 5 (high). Check that the dashboard total increases by two. Saving a resource or editing a reflection should leave the total unchanged.
+3. Edit an output and confirm its date, link and confidence after reload. A stale edit or deletion must prompt the learner to reopen the latest version.
+4. Delete the linked activity after reading the warning. The output must retain its goal and completion details. Confirm deletion of one output and verify the dashboard total decreases by one.
+5. Use two learners and two goals to verify privacy and rejection of mismatched activity links. A goal’s list contains only its own outputs.
