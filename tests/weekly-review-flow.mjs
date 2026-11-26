@@ -42,8 +42,14 @@ export async function checkWeeklyReviews(page) {
   await page.getByRole("link", { name: "Weekly reviews", exact: true }).click();
   await page.getByRole("link", { name: "Open this week’s review" }).click();
   await next.fill("Compare two query plans");
-  await page.getByRole("checkbox", { name: "Also use this action as my current dashboard plan" }).check();
-  await page.getByRole("button", { name: "Save weekly review" }).click();
+  await next.press("Tab");
+  const copy = page.getByRole("checkbox", { name: "Also use this action as my current dashboard plan" });
+  assert.ok(await copy.evaluate(el => el === document.activeElement));
+  await page.keyboard.press("Space");
+  assert.ok(await copy.isChecked());
+  await page.keyboard.press("Tab");
+  assert.ok(await page.getByRole("button", { name: "Save weekly review" }).evaluate(el => el === document.activeElement));
+  await page.keyboard.press("Enter");
   await page.getByRole("heading", { name: "Saved weekly review" }).waitFor();
   await page.getByRole("link", { name: "Weekly reviews", exact: true }).click();
   await page.getByRole("link", { name: "Learning dashboard" }).click();

@@ -56,6 +56,7 @@ async function registerProfile(page, email, secret, displayName) {
   await page.getByLabel("Password", { exact: true }).fill(secret);
   await page.getByRole("button", { name: "Create account" }).click();
   await page.getByRole("link", { name: "Enter verification code" }).click();
+  await page.getByRole("heading", { name: "Verify your email." }).waitFor();
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Verification code", { exact: true }).fill(await readCode(email, "/verify"));
   await page.getByRole("button", { name: "Verify email" }).click();
@@ -87,14 +88,16 @@ async function getTestSession(email, secret) {
   return response.json();
 }
 
-test("two learners register, access their own profiles and recover an account", { timeout: 150000 }, async t => {
+test("two learners register, access their own profiles and recover an account", { timeout: 300000 }, async t => {
   checkLocalSetup();
   const browser = await chromium.launch({ executablePath: process.env.PCAD_CHROMIUM || undefined });
   t.after(() => browser.close());
   const desktop = await browser.newContext();
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const first = await desktop.newPage();
-  const second = await mobile.newPage();
+  const viewport = process.env.PCAD_TEST_VIEWPORT ?? "desktop";
+  assert.ok(["mobile", "desktop"].includes(viewport), "Choose desktop or mobile.");
+  const first = await (viewport === "mobile" ? mobile : desktop).newPage();
+  const second = await (viewport === "mobile" ? desktop : mobile).newPage();
   const id = randomUUID();
   const emailA = "pcad-a-" + id + "@example.net";
   const emailB = "pcad-b-" + id + "@example.net";
@@ -146,8 +149,11 @@ test("two learners register, access their own profiles and recover an account", 
   }
   await first.getByRole("button", { name: "Sign out" }).click();
   await first.waitForURL("**/sign-in");
-  await first.goto(site + "/profile");
-  await first.waitForURL("**/sign-in");
+  for (const route of ["/profile", "/dashboard", "/goals/new", "/resources", "/reflections", "/reviews", "/reviews/current"]) {
+    await first.goto(site + route);
+    await first.waitForURL("**/sign-in");
+    await first.getByRole("button", { name: "Sign in" }).waitFor();
+  }
   await login(first, emailA, secretA);
   await first.waitForURL("**/dashboard");
   await first.getByRole("heading", { name: "Learn SQL" }).waitFor();
@@ -157,9 +163,23 @@ test("two learners register, access their own profiles and recover an account", 
   await first.getByRole("button", { name: "Sign out" }).click();
   await first.waitForURL("**/sign-in");
   await first.getByRole("link", { name: "Forgot password?" }).click();
+  await first.getByRole("heading", { name: "Forgot your password?" }).waitFor();
   await first.getByLabel("Email address").fill(emailA);
-  await first.getByRole("button", { name: "Send recovery code" }).click();
-  await first.getByRole("link", { name: "Enter recovery code" }).click();
+  const requestCode = first.getByRole("button", { name: "Send recovery code" });
+  const enterCode = first.getByRole("link", { name: "Enter recovery code" });
+  const alert = first.getByRole("main").getByRole("alert").filter({ hasText: /\S/ });
+  await requestCode.click();
+  await enterCode.or(alert).first().waitFor();
+  if (await alert.filter({ hasText: "Too many attempts" }).isVisible()) {
+    t.diagnostic("Recovery request encountered the email cooldown. Retrying once after one minute.");
+    await wait(61000);
+    await first.getByLabel("Email address").fill(emailA);
+    await requestCode.click();
+    await enterCode.or(alert.filter({ hasNotText: "Too many attempts" })).first().waitFor();
+  }
+  assert.ok(await enterCode.isVisible(), "Recovery form: " + (await alert.allTextContents()).join(" "));
+  await enterCode.click();
+  await first.getByRole("heading", { name: "Reset your password." }).waitFor();
   const code = await readCode(emailA, "/reset-password");
   const newPassword = password();
   await first.getByLabel("Email address").fill(emailA);
