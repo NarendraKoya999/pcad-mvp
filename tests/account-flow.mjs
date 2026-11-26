@@ -163,8 +163,20 @@ test("two learners register, access their own profiles and recover an account", 
   await first.waitForURL("**/sign-in");
   await first.getByRole("link", { name: "Forgot password?" }).click();
   await first.getByLabel("Email address").fill(emailA);
-  await first.getByRole("button", { name: "Send recovery code" }).click();
-  await first.getByRole("link", { name: "Enter recovery code" }).click();
+  const requestCode = first.getByRole("button", { name: "Send recovery code" });
+  const enterCode = first.getByRole("link", { name: "Enter recovery code" });
+  const alert = first.getByRole("alert").filter({ hasText: /\S/ });
+  await requestCode.click();
+  await enterCode.or(alert).first().waitFor();
+  if (await alert.filter({ hasText: "Too many attempts" }).isVisible()) {
+    t.diagnostic("Recovery request encountered the email cooldown. Retrying once after one minute.");
+    await wait(61000);
+    await first.getByLabel("Email address").fill(emailA);
+    await requestCode.click();
+    await enterCode.or(alert.filter({ hasNotText: "Too many attempts" })).first().waitFor();
+  }
+  assert.ok(await enterCode.isVisible(), "Recovery form: " + (await alert.allTextContents()).join(" "));
+  await enterCode.click();
   const code = await readCode(emailA, "/reset-password");
   const newPassword = password();
   await first.getByLabel("Email address").fill(emailA);
