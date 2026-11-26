@@ -1,3 +1,4 @@
+import type { ReviewAnswers } from "@/lib/weekly-review";
 import type { EvidenceFields } from "@/lib/evidence";
 import type { ReflectionAnswers } from "@/lib/reflection";
 import type { ActivityType } from "@/lib/activity";
@@ -25,6 +26,16 @@ export type WeeklySummary = {
   completed_outputs: number;
   completed_reflections: number;
   by_type: Partial<Record<ActivityType, number>>;
+};
+
+export type WeeklyReview = ReviewAnswers & {
+  user_id: string;
+  week_start: string;
+  timezone: string;
+  summary: WeeklySummary;
+  captured_at: string;
+  metrics_version: number;
+  updated_at: string;
 };
 
 type Profile = {
@@ -90,6 +101,12 @@ export type Evidence = EvidenceFields & {
 export type Database = {
   public: {
     Tables: {
+      weekly_reviews: {
+        Row: WeeklyReview;
+        Insert: ReviewAnswers & Pick<WeeklyReview, "week_start" | "timezone" | "summary">;
+        Update: Partial<ReviewAnswers>;
+        Relationships: [];
+      };
       practice_evidence: {
         Row: Evidence;
         Insert: EvidenceFields & Pick<Evidence, "id" | "goal_id">;
@@ -155,6 +172,11 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: {
+      save_weekly_review: {
+        Args: { p_week: string; p_timezone: string; p_summary: WeeklySummary; p_answers: ReviewAnswers;
+          p_version: string | null; p_plan_version: string | null };
+        Returns: boolean;
+      };
       weekly_learning_summary: {
         Args: { p_day?: string; p_goal?: string };
         Returns: WeeklySummary[];

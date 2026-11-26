@@ -116,3 +116,13 @@ and then `npm run test:account` using the [local account setup](../engineering/a
 3. Verify Sunday and the following Monday fall into separate weeks. With only untimed sessions, the dashboard should say “No duration recorded.” With zero sessions it should explain how to log one.
 4. Save, reopen, edit and clear a next action. In two tabs confirm that an older submission cannot overwrite a newer one. A second learner sees only their own totals and plan.
 5. At mobile and desktop widths check the chart, its exact count table, active goal outcomes and links to recent reflections.
+
+## M4 saved weekly reviews (F09)
+
+Apply the migrations in order on a disposable Supabase stack. Run `supabase/tests/weekly_reviews.sql` and `npm run test:account` with the local account setup above.
+
+1. Open **Weekly reviews** from the dashboard. Choose a date and confirm the review covers Monday through Sunday across all goals. A week with no sessions still accepts a manual review. All five reflection prompts are optional. A next action is required.
+2. Log one practice session, save a review, then add a second session dated in the same week. Verify the dashboard now counts both sessions and the saved review still shows one with its original capture date and timezone.
+3. Reopen the review from history. Edit the written answers and verify the figures stay the same. In two tabs, confirm an older edit cannot overwrite a newer save. A second learner should have a separate history.
+4. Change the week's activities after opening an unsaved review. Saving should prompt you to refresh the figures while retaining your draft. Try a future week and verify it cannot be saved.
+5. For the current week, opt in to copying the next action to the dashboard. Confirm the action appears there. Saving without that choice or editing an older review preserves the dashboard plan. A concurrent plan change must prevent a partial save.

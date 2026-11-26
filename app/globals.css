@@ -63,7 +63,7 @@ button:disabled { cursor:wait; opacity:.7; }
 .activity-delete { margin:2rem 0; color:#783121; }
 .activity-delete summary { cursor:pointer; }
 .activity-delete form { margin-top:1rem; }
-.activity-delete input[type="checkbox"] { width:auto; min-height:0; }
+.activity-delete input[type="checkbox"], .review-plan input[type="checkbox"] { width:auto; min-height:0; }
 .activity-delete button { background:#783121; }
 textarea { resize:vertical; }
 
@@ -91,3 +91,7 @@ textarea { resize:vertical; }
 .distribution-title { margin:1.2rem 0 .5rem; font-weight:600; }
 .activity-distribution { min-width:0; }
 .goal-group-title { font:1.65rem/1.2 "Instrument Serif",Georgia,serif; margin:1.7rem 0 -.8rem; }
+
+.review-page { overflow-wrap:anywhere; }
+.review-page h2 { font:2.1rem/1.15 "Instrument Serif",Georgia,serif; }
+.review-plan { display:flex; align-items:center; gap:.65rem; min-height:2.75rem; }
