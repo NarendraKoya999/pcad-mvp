@@ -21,6 +21,12 @@ The local run used Chromium, the production Next.js build, an embedded PostgreSQ
 | 11 | Pass critical functional and security tests | TypeScript, production build, database fixtures and local browser regressions passed. Remaining release checks include hosted recovery, session behavior and a restore rehearsal on a disposable database. |
 | 12 | Manually test one complete learning journey | Open. Walk through the SQL example from signup to sign-out in staging, record what the tester observed, and reopen the saved review after signing back in. |
 
+## Additional local observations
+
+- On a 390-pixel Chromium viewport, a dashboard with one goal showed its weekly summary in a median 1.14 seconds across five cold-cache navigations (range 0.56–1.31 seconds). The local production build used a simulated 150 ms round trip, 1.6 Mbps download and fourfold CPU slowdown. Measure a representative history on a hosted mobile connection before evaluating the PRD’s three-second target.
+- A disposable database backup restored into a fresh embedded PostgreSQL instance. The owner could reopen all seven seeded learning records, including linked evidence, reflection and weekly review. The saved and live practice counts both returned one. The second account saw zero records. A hosted staging backup/restore exercise is still due.
+- At mobile width, Tab moved from the next-action field to its dashboard checkbox, Space selected it, and Enter on the save button submitted the review. The next action then appeared on the dashboard.
+
 ## Repeat the checks
 
 The **Pilot acceptance** workflow runs the production build, starts a fresh local Supabase stack, applies all migrations, runs each SQL fixture and exercises two learners using Chromium and Mailpit. The runner uses its own disposable keys and inbox. The *learning-journey* job reports its result on the pull request. For a local repeat, use the [account setup](../engineering/account-setup.md), then run `PCAD_TEST_VIEWPORT=desktop npm run test:account` and `PCAD_TEST_VIEWPORT=mobile npm run test:account`.

@@ -56,6 +56,7 @@ async function registerProfile(page, email, secret, displayName) {
   await page.getByLabel("Password", { exact: true }).fill(secret);
   await page.getByRole("button", { name: "Create account" }).click();
   await page.getByRole("link", { name: "Enter verification code" }).click();
+  await page.getByRole("heading", { name: "Verify your email." }).waitFor();
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Verification code", { exact: true }).fill(await readCode(email, "/verify"));
   await page.getByRole("button", { name: "Verify email" }).click();
@@ -162,10 +163,11 @@ test("two learners register, access their own profiles and recover an account", 
   await first.getByRole("button", { name: "Sign out" }).click();
   await first.waitForURL("**/sign-in");
   await first.getByRole("link", { name: "Forgot password?" }).click();
+  await first.getByRole("heading", { name: "Forgot your password?" }).waitFor();
   await first.getByLabel("Email address").fill(emailA);
   const requestCode = first.getByRole("button", { name: "Send recovery code" });
   const enterCode = first.getByRole("link", { name: "Enter recovery code" });
-  const alert = first.getByRole("alert").filter({ hasText: /\S/ });
+  const alert = first.getByRole("main").getByRole("alert").filter({ hasText: /\S/ });
   await requestCode.click();
   await enterCode.or(alert).first().waitFor();
   if (await alert.filter({ hasText: "Too many attempts" }).isVisible()) {
@@ -177,6 +179,7 @@ test("two learners register, access their own profiles and recover an account", 
   }
   assert.ok(await enterCode.isVisible(), "Recovery form: " + (await alert.allTextContents()).join(" "));
   await enterCode.click();
+  await first.getByRole("heading", { name: "Reset your password." }).waitFor();
   const code = await readCode(emailA, "/reset-password");
   const newPassword = password();
   await first.getByLabel("Email address").fill(emailA);

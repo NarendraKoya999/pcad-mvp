@@ -44,10 +44,10 @@ jobs:
           curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 http://localhost:3000/sign-in > /dev/null
           PCAD_TEST_VIEWPORT=desktop npm run test:account
           PCAD_TEST_VIEWPORT=mobile npm run test:account
-      - name: Report local recovery response on failure
+      - name: Report local authentication status on failure
         if: failure()
         run: |
-          docker logs supabase_auth_pcad-mvp 2>&1 | jq -Rc 'fromjson? | select(.path == "/recover") | {path,status,error_code,level}' | tail -6
+          docker logs supabase_auth_pcad-mvp 2>&1 | jq -Rc 'fromjson? | select((.path == "/verify" or .path == "/signup" or .path == "/recover" or .path == "/token") and .status != null) | {path,status,error_code}' | tail -6
           if test -f "$RUNNER_TEMP/pcad-next.log"; then
             grep -E 'Error:|TypeError:|ReferenceError:' "$RUNNER_TEMP/pcad-next.log" | tail -5 || true
           fi
