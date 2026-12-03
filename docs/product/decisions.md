@@ -17,3 +17,19 @@ The product owner records the choice, date and evidence here. Update the PRD whe
 | PD-07 / M4 | Which next action appears on the dashboard? | One current user-written action. A historical review retains the action chosen that week. | Defines how review edits update the dashboard. |
 
 [Technical plan and further field-level assumptions](../engineering/technical-plan.md)
+
+## Proposed superseding decisions — 3 December 2026 (pending owner approval)
+
+PD-08 is preserved as the historical build-first choice. PD-09 proposes the next sequence, not a claim that interviews occurred. None of these proposals close PD-01–PD-07 without the owner recording their actual evidence and decision.
+
+| ID | Proposed decision | Evidence / consequence |
+|---|---|---|
+| PD-09 | Validate existing PCAD; freeze speculative features. | F01–F09 implemented in audited tree; market evidence absent. Complete M5 before invitations. |
+| PD-10 | Keep SQL as the initial learning scenario and run free usability A, then conditional paid/outcome B. | Existing SQL journey and fixtures; Python was illustrative, not an approved requirement. See [pilot](pilot.md). |
+| PD-11 | F12 operational notice, export/deletion route, verified retention and operator are pre-invite gates; self-service may follow only if manual fulfillment works. | PD-01 remains open until demonstrated. |
+| PD-12 | ₹149 one-time offer B; no subscriptions, ₹99 test separately later. | Synthetic pricing is not willingness-to-pay evidence. |
+| PD-13 | Retain Next.js/Supabase/Vercel, V1 reflection and applied migrations. | Code audit supports incremental changes; F10/F11 evidence-gated and F13 deferred. |
+| PD-14 | PCAD remains product name; Nivoloom provisional parent brand. | Domain/trademark/handle clearance outstanding. |
+| PD-15 | Replace estimated costs with actual remaining costs and vendor bills; track founder time separately. | Prior greenfield CFO is a scenario, not cash available or a forecast. |
+
+Owner decision: pending. Record approval/revision and date before treating these proposals as approved scope. [Alignment rationale](../founder/alignment.md) · [Evidence register](../founder/evidence-register.md)

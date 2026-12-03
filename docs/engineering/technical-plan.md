@@ -1,6 +1,6 @@
 # PCAD MVP · Technical architecture and delivery plan
 
-**Design proposal for review** · Based on *Personal Career Activity Dashboard*, PRD v1.0.1. The first pilot serves self-directed technology learners in India on mobile and desktop. This document defines the design and future tests. The M1 account flow and profile storage are implemented.
+**Design proposal for review** · Based on *Personal Career Activity Dashboard*, PRD v1.0.1. The first pilot serves self-directed technology learners in India on mobile and desktop. This document defines the design and future tests. F01–F09 are implemented at the audited main commit; hosted M5 checks and real-user validation remain open.
 
 ## 1. Release decision
 
@@ -9,7 +9,7 @@ Build one private learning loop end to end. A learner sets a goal and target out
 | Release | PRD coverage | Exit condition |
 |---|---|---|
 | First usable pilot, M0–M5 | F01–F09, all P0. Apply F12 privacy and isolation from the first private record. | All twelve items in PRD §19 pass, including a manually tested SQL journey. |
-| After core stability, M6 | F10 explainable insights, F11 experiments, F12 self-service data controls, all P1 | Decide from initial pilot feedback which P1 features to release before expanding participation. Prioritize data controls. |
+| After M5 and Experiment A, M6 | F10 explainable insights, F11 manual experiment before automation, F12 self-service data controls | Evidence-gated. Complete operational F12 before any invitation. Do not automate the paid programme until Experiment B justifies it. |
 | After validation, separate decision | F13 optional AI, P2 | Requires a documented user need, disclosure, consent and preservation of the original reflection. No AI provider is needed in the pilot architecture. |
 
 PRD §6 prefers P1 before a *broader* pilot. §§15 and 19 allow an initial P0 pilot. Proposed resolution: before the first invitation, publish a privacy notice and give pilot users a working, verified request route for data access and account deletion. Agree the operator, turnaround and retention terms before recruitment. If a supported manual route is infeasible, move the relevant F12 controls ahead of invitations.
@@ -106,4 +106,12 @@ These recommendations fill gaps between functional requirements and the illustra
 | M3 | Use one editable submitted reflection per activity. Require Q1–Q4 on submission, leave Q5 and follow-ups optional. Use an optional self-rated confidence scale of 1–5 with labelled endpoints. | Defines completion consistently and sets a scale the PRD leaves open. |
 | M4 | Confirm week start, activity-type mapping, fixed historical summary, and one current next action per learner. | The same learner records will produce reproducible dashboard, review and later insight counts. |
 
-**Current implementation milestone.** The M1 account flow is available for local verification. Repeat the [account checks](account-setup.md) in hosted staging. Review the pilot privacy route before external invitations.
+**Current implementation milestone.** M5 verification remains open. See [pilot readiness](../delivery/pilot-readiness.md), [release gates](../operations/release.md) and the proposed [alignment](../founder/alignment.md). Repeat account checks on isolated staging. No production changes are proposed here.
+
+## 7. Proposed founder alignment — incremental design
+
+Retain Next.js App Router, server actions, React/TypeScript, Zod, Supabase PostgreSQL/Auth, Vercel and existing tests. The greenfield Cloudflare recommendation is superseded for PCAD. Keep the nine existing migrations byte-for-byte; use additive, reviewed migrations if a later implementation requires new constraints or tables. Existing reflection V1 (`lib/reflection.ts`, `components/reflection-form.tsx`, `app/reflections/actions.ts`) uses deterministic branches, typed answers, server validation and ownership. SQL currently enforces questionnaire_version = 1; do not silently change the meaning of old answers. If new questionnaires are justified, propose versioned definitions, stable IDs, pinned sessions, validated conditions, skip/back and downstream answer invalidation, explicit missing data and compatibility tests. The application—not AI—calculates observations; the learner interprets and decides. Human review of AI-assisted content is required before publishing.
+
+Future shared domain lifecycle: observe records → calculate explainable evidence → contextual reflection → learner chooses action → action/evidence → review. Keep career-specific rules separate; only introduce cross-domain abstractions with a second validated need, consent and data boundaries. No browser surveillance, autonomous AI, finance or native apps in current scope.
+
+Audit follow-ups (not implemented): validate plausible activity duration and date bounds at UI/server/DB, reproduce own-account goal-without-profile state and decide integrity/recovery, test global recovery revocation result and concurrent profile writes, inspect remaining inventory-only files, dependency advisories and hosted config. Maintain owner-scoped composite foreign keys, RLS, restricted grants, immutable review snapshots, idempotency and concurrency controls. Avoid broadening direct API permissions. Test complete account export/deletion including retained backups and exceptions with synthetic records only. Local CI evidence is not hosted assurance. No migration, dependency, test or runtime changes in Phase 0.

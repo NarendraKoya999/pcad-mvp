@@ -15,3 +15,20 @@
 For each issue, include the milestone, PRD feature or section, one observable outcome and how to verify it. In the pull request, link the issue and record which checks actually ran. Update the relevant document in the same change when behavior or scope changes. At milestone close, record completed work, remaining gaps and the owner's next decision.
 
 [PRD](../product/PRD.md) · [Acceptance checks](acceptance.md) · [Open product decisions](../product/decisions.md)
+
+## Proposed post-audit sequence — preserve M0–M6 identifiers
+
+Phase 0 is a documentation-only PR, not a completed software milestone. M5 remains current until its twelve criteria and additional release gates have actual evidence and owner sign-off. The earlier M6 row remains the historical post-pilot bucket; use the following evidence-gated subphases rather than renumbering it.
+
+| Order | Work | Exit gate |
+|---|---|---|
+| A0 | Review alignment, PRD, pilot, privacy and AGENTS.md | Owner approves or revises; no code/deploy |
+| M5.1 | Review outstanding audit files and security dependencies; isolated hosted signup/recovery/expiry, two-account isolation, backup restore, manual SQL journey, mobile timing | Record candidate, results, blockers; no unresolved critical issues |
+| M5.2 | Operational F12, retention and incident readiness; approve privacy route and rights tests | Verified export and deletion with synthetic data; approved invite decision |
+| M5.3 | 15–20 discovery interviews and Experiment A (5–8 adults, 14 days) | De-identified readout and continue/revise/reconsider |
+| M6.1 | Fix confirmed integrity/friction issues; F10 only if evidence supports rule design | Regression checks, scoped owner-approved change |
+| M6.2 | Conditional Experiment B (manual 7+21 days, ₹149 offers) | Prespecified gates, actual costs and workload, safety approval |
+| M6.3 | Conditional F11 automation, billing/entitlements, F12 self-service and supported insights | Approved economics, tested migrations and release gates; no automatic scope expansion |
+| Later | F13 optional AI, brand rename, new domains | Separate documented owner approval and evidence |
+
+No dates or completion claims for proposed work. Track P0 blockers separately from P1 correctness and P2 scaling; source references and audit limits in [alignment](../founder/alignment.md). Do not mark a gate passed from a simulated result.

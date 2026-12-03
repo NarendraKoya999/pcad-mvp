@@ -34,3 +34,7 @@ The **Pilot acceptance** workflow runs the production build, starts a fresh loca
 ## Pilot decision
 
 Pilot invitations are pending. The next hands-on check needs an isolated hosted app connected to staging Supabase and a tester-controlled email inbox. Record signup and delivery, recovery, session expiry and refresh, a complete manual journey and the mobile timings against this candidate. Complete the [privacy and recovery checks](../operations/release.md) and record the owner’s decision before inviting learners.
+
+## Phase 0 proposed alignment (3 December 2026)
+
+The candidate evidence above is historical and unchanged. The read-only audit observed main at `1b3491a1ba21c58d5bd1e5bc49daefa8852fc3dc`; it did not rerun tests or inspect hosted settings. M5 remains open. The proposed [release gates](../operations/release.md) add verified privacy operations and owner approval before external invitations, not a pass result. First A is 5–8 adult learners for 14 days; conditional B is a separate paid and learning experiment. See [pilot plan](../product/pilot.md).
