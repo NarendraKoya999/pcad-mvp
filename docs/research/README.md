@@ -1,0 +1,3 @@
+# Research evidence (no participant data)
+
+Use [pilot protocol](../product/pilot.md) and [evidence register](../founder/evidence-register.md). Research is pending. For each interview/pilot readout record dates, recruitment method, eligibility, invited/enrolled/active counts, exact metric definition, missing data, anonymized themes, counterexamples, limitations, and proposed decision. Store contact details, identifiable notes, private journals, consent forms and payment records outside GitHub in a restricted approved system. Never treat synthetic panel data as interviews. Owner approval and release gates precede invitations.

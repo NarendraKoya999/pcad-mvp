@@ -1,17 +1,19 @@
 # Product Requirements Document (PRD)
 
+> Proposed strategy alignment, 3 December 2026. The controlling changes are recorded in [alignment](../founder/alignment.md) and [product decisions](decisions.md). Existing F01–F09 requirements, SQL acceptance criteria and historical milestones remain intact. The parent vision is broader personal activity/behaviour intelligence (Nivoloom, provisional); no finance, personal-life or routines modules are in this release. No requirement here implies implementation or legal approval.
+
 # Personal Career Activity Dashboard (PCAD)
 
-**Version:** 1.0.1 — MVP
+**Version:** 1.0.2 — proposed alignment (owner review pending)
 
-**Status:** Foundation in progress
+**Status:** F01–F09 implemented; M5 verification and external validation pending
 
 **Product Type:** Personal Learning, Career Development & Activity Reflection Platform  
 **Initial Target Market:** India  
 **Long-Term Market:** Global  
 **Platform:** Responsive Web Application (Mobile + Desktop)  
 **Product Philosophy:** Human-First, Evidence-Based, AI-Assisted  
-**Development Approach:** Modular Monolith, MVP-First
+**Development Approach:** Modular monolith; validate the existing MVP before further investment
 
 ---
 
@@ -180,13 +182,13 @@ The architecture should support future personal habits, career planning, and oth
 | F07 | Practice and outcome tracking | P0 |
 | F08 | Personal dashboard | P0 |
 | F09 | Weekly review | P0 |
-| F10 | Basic rule-based pattern insights | P1 |
-| F11 | 21-day behaviour experiment | P1 |
-| F12 | Data export and account deletion | P1 |
+| F10 | Basic rule-based pattern insights | P1 — evidence-gated |
+| F11 | 21-day behaviour experiment | P1 — manual validation before automation |
+| F12 | Data export and account deletion | P0 operational gate; self-service P1 unless required earlier |
 | F13 | Optional AI-generated summaries | P2 |
 
 P0 = Required for first usable MVP.  
-P1 = Add after the core workflow is stable, preferably before the broader pilot.  
+P1 = Add only when evidence or a release requirement justifies it. The first free usability pilot does not require automated F10/F11. The operational F12 notice, verified export/deletion route, and retention handling are mandatory before external recruitment/invitations; if manual fulfillment is infeasible, implement the necessary controls before inviting users.  
 P2 = Optional enhancement after validation.
 
 ### 6.2 Excluded From MVP
@@ -1189,7 +1191,7 @@ Do not claim that the product improves employability or learning outcomes until 
 
 - Document the initial target learner and untested problem hypotheses.
 - Trace the SQL learning journey to F01–F09 and the acceptance criteria in §19.
-- Record the decision to build first. Consider participant research after the first usable MVP.
+- Historical M0 decision (19 November 2026): build first. Preserve that record; proposed alignment now prioritizes research using the existing MVP before further feature investment.
 
 ### Milestone 1 — Project Foundation
 
@@ -1235,7 +1237,7 @@ Do not claim that the product improves employability or learning outcomes until 
 - Rule-based insights
 - Behaviour experiments
 - Data export
-- Optional AI features if justified by feedback
+- Optional AI features remain F13/P2 and require a separate post-validation owner decision; they are not committed M6 work.
 
 ---
 
@@ -1363,4 +1365,8 @@ The product's core philosophy is:
 
 The MVP should demonstrate this loop with minimal complexity before expanding into advanced behavioural analytics, AI assistance, or additional personal development modules.
 
-**End of PRD — Version 1.0.1**
+**End of PRD — Version 1.0.2 (proposed)**
+
+## 21. Proposed validation and commercial boundaries
+
+Before any external pilot, satisfy §19 plus the [release gates](../operations/release.md): privacy notice and verified rights handling, hosted signup/recovery/session and two-account isolation, backup restore, manual SQL journey, and owner approval. Experiment A is free, 5–8 adult learners, 14 days, preceded by discovery (15–20 interviews). Measure activation as defined in §14, use and observed friction; do not infer demand from free usage. Experiment B is conditional on A and is specified in [pilot.md](pilot.md): separate 20 qualified identical offers at ₹149 once; 20 enrolled adult SQL learners with independently recruited sponsored seats if needed; 7-day baseline and 21-day manual intervention; no AI required. Review actual payments after refunds and separately measure comparable practical tasks. The earlier Python example and December calendar are historical planning proposals, not commitments. No subscription, job guarantee, mastery claim, or 21-day habit guarantee. User chooses actions; no diagnosis, unconsented cross-domain processing, or coercive streaks. Do not add new generic abstractions until necessary. See the [founder business plan](../founder/business-plan.md) for unvalidated pricing/economics and the [evidence register](../founder/evidence-register.md).
